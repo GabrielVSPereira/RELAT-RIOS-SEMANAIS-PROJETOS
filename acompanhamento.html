@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIP · Acompanhamento 04/12/2026</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{--maroon:#8D1638;--maroon-dark:#6B0F29;--gold:#FCBF3D;--bg:#F7F5F4;--card:#fff;--ink:#2B2320;--soft:#6E6C6C;--border:#E8E1DD;--ok:#1E7A3A;--danger:#B3261E;--warn:#9A6B00}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Calibri,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:linear-gradient(135deg,var(--maroon),var(--maroon-dark));color:#fff;padding:.85rem 1.2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;border-bottom:4px solid var(--gold);position:sticky;top:0;z-index:60}
+.brand{font-weight:700;font-size:1.1rem}.brand span{color:var(--gold)}
+.meta{font-size:.78rem;color:#F0D9DF}
+.header-actions{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+.btn{background:var(--gold);color:var(--maroon-dark);border:none;border-radius:8px;padding:.48rem 1rem;font-weight:700;font-size:.85rem;cursor:pointer}
+.btn:hover{filter:brightness(1.06)}
+.btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:.42rem .8rem;font-weight:650;font-size:.8rem;cursor:pointer}
+.btn-ghost.active{background:rgba(252,191,61,.25);border-color:var(--gold);color:var(--gold)}
+.btn-sec{background:#fff;color:var(--maroon);border:1px solid var(--border);border-radius:8px;padding:.45rem .9rem;font-weight:650;font-size:.82rem;cursor:pointer}
+.hero{background:linear-gradient(135deg,var(--maroon),var(--maroon-dark));color:#fff;text-align:center;padding:1.1rem 1rem 1.3rem}
+.hero h1{font-size:1.45rem}.hero h1 span{color:var(--gold)}.hero p{color:#F0D9DF;font-size:.88rem;margin-top:.25rem}
+.wrap{max-width:1100px;margin:0 auto;padding:1.1rem 1rem 3rem}
+.panel-box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1rem 1.1rem;margin-bottom:1rem;box-shadow:0 4px 14px rgba(141,22,56,.06)}
+.panel-box h3{font-size:.95rem;color:var(--maroon);margin-bottom:.65rem}
+.range-row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-end}
+.range-row label{display:flex;flex-direction:column;gap:.25rem;font-size:.78rem;font-weight:650;color:var(--soft)}
+.range-row select,.range-row input{border:1px solid var(--border);border-radius:8px;padding:.5rem .7rem;font-size:.88rem;min-width:150px;background:#fff}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem;margin-bottom:1rem}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:.7rem .45rem;text-align:center;box-shadow:0 4px 14px rgba(141,22,56,.07)}
+.kpi b{display:block;font-size:1.35rem;color:var(--maroon)}.kpi span{font-size:.68rem;color:var(--soft);font-weight:600}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+@media(max-width:800px){.charts{grid-template-columns:1fr}}
+.chart-box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:.9rem 1rem;min-height:280px}
+.chart-box h3{font-size:.9rem;color:var(--maroon);margin-bottom:.5rem}
+.chart-box canvas{max-height:240px}
+.alert{background:#F7F5F4;border:none;border-radius:12px;padding:.8rem 1rem;margin-bottom:.75rem;font-size:.85rem;color:#3D3330}
+.alert.ok{background:#F0F7F2;color:#1A4D2E}.alert.ok strong{color:var(--ok)}
+.alert.risk{background:#FDF6F6;color:#5C1A1A}.alert.risk strong{color:var(--danger)}
+.toolbar{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.85rem;align-items:center}
+.toolbar input[type="search"]{flex:1;min-width:160px;border:1px solid var(--border);border-radius:10px;padding:.55rem .85rem;font-size:.88rem;background:#fff}
+.toolbar select{border:1px solid var(--border);border-radius:10px;padding:.55rem .7rem;font-size:.82rem;background:#fff;font-weight:600}
+.tabs{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:1rem;position:sticky;top:56px;z-index:40;background:var(--bg);padding:.35rem 0}
+.tab{border:1px solid var(--border);background:#fff;border-radius:999px;padding:.38rem .8rem;font-size:.78rem;font-weight:650;color:var(--soft);cursor:pointer}
+.tab:hover,.tab.active{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+.panel{display:none}.panel.active{display:block}
+.proj{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:.5rem;overflow:hidden}
+.hidden{display:none!important}
+.proj-h{display:flex;gap:.55rem;align-items:flex-start;padding:.8rem .95rem;cursor:pointer;user-select:none}
+.proj-h .name{flex:1;font-weight:650;font-size:.88rem}
+.proj-h .right{display:flex;flex-direction:column;align-items:flex-end;gap:.2rem;min-width:4.2rem}
+.proj-h .pct{font-weight:700;color:var(--maroon);font-size:.95rem}
+.delta{font-size:.72rem;font-weight:700}
+.delta.up{color:var(--ok)}.delta.down{color:var(--danger)}.delta.flat{color:var(--soft)}
+.badge{font-size:.68rem;font-weight:700;padding:.16rem .48rem;border-radius:999px;white-space:nowrap}
+.b-ok{background:#D4EDDA;color:var(--ok)}.b-att{background:#F8D7DA;color:var(--danger)}.b-sem{background:#F0EDEC;color:var(--soft)}.b-upd{background:#FFF3CD;color:var(--warn)}
+.bar{height:6px;background:#EFEAE8;border-radius:99px;margin:0 .95rem .75rem;overflow:hidden}
+.bar > i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--maroon),#C43B5E)}
+.bar.ok > i{background:linear-gradient(90deg,#1E7A3A,#3CB371)}
+.bar.att > i{background:linear-gradient(90deg,#B3261E,#E05A52)}
+.proj-b{display:none;padding:0 .95rem .95rem;border-top:1px dashed var(--border);font-size:.84rem}
+.proj.open .proj-b{display:block;padding-top:.7rem}
+.proj-b p{margin-bottom:.38rem;color:#333}.proj-b ul{margin:.15rem 0 .4rem 1.1rem;color:#444}.proj-b li{margin-bottom:.15rem}
+.label{font-weight:700}
+.edit-field{width:100%;border:1px solid var(--border);border-radius:8px;padding:.5rem .65rem;font-size:.84rem;font-family:inherit;resize:vertical;min-height:60px;margin:.25rem 0 .5rem;background:#FFFEF9}
+.edit-field:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+body.readonly .edit-field{border:none;background:transparent;padding:0;resize:none;min-height:0;pointer-events:none}
+body.readonly .edit-only{display:none!important}
+h2.sec{font-size:1.02rem;color:var(--maroon);margin:1.2rem 0 .55rem;padding-bottom:.22rem;border-bottom:2px solid var(--maroon)}
+.legend{font-size:.75rem;color:var(--soft);margin-top:.4rem;line-height:1.4}
+.empty{text-align:center;color:var(--soft);padding:1.5rem;font-size:.9rem}
+footer{background:var(--maroon);color:#F0D9DF;text-align:center;padding:1rem;font-size:.78rem;border-top:4px solid var(--gold)}
+.export-wrap{position:relative}
+.btn-menu{position:absolute;right:0;top:110%;background:#fff;border:1px solid var(--border);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12);min-width:210px;display:none;z-index:70;overflow:hidden}
+.btn-menu.open{display:block}
+.btn-menu button{display:block;width:100%;text-align:left;padding:.65rem 1rem;border:none;background:#fff;font-size:.88rem;cursor:pointer;color:var(--ink);font-weight:600}
+.btn-menu button:hover{background:#FFF5F7;color:var(--maroon)}
+.score-table{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:.5rem}
+.score-table th,.score-table td{border:1px solid var(--border);padding:.4rem .55rem;text-align:left}
+.score-table th{background:#F9F3F5;color:var(--maroon)}
+@media print{header,.tabs,.btn,.no-print,.export-wrap,.toolbar,.edit-only{display:none!important}.panel{display:block!important}.proj-b{display:block!important}body{background:#fff}}
+</style>
+</head>
+<body class="readonly">
+<header class="no-print">
+  <div>
+    <div class="brand">BIP <span>· Permanente</span></div>
+    <div class="meta">Acompanhamento 04/12/2026 · comparativo histórico</div>
+  </div>
+  <div class="header-actions">
+    
+    
+    <button class="btn-ghost" id="btnRisk" type="button" onclick="toggleRiskMode()">Só riscos</button>
+    <div class="export-wrap">
+      <button class="btn" type="button" onclick="toggleExportMenu(event)">Exportar ▾</button>
+      <div class="btn-menu" id="exportMenu">
+        <button type="button" onclick="exportWord()">Documento Word (.doc)</button>
+        <button type="button" onclick="exportPdf()">PDF</button>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="hero no-print">
+  <h1>Acompanhamento <span>Semanal</span> de Projetos</h1>
+  <p>Comparativo histórico · produtividade por setor · observações editáveis</p>
+</div>
+<div class="wrap" id="report">
+
+  <div class="panel-box no-print">
+    <h3>Intervalo de comparação</h3>
+    <div class="range-row">
+      <label>Comparar a partir de
+        <select id="fromDate" onchange="onRangeChange()"><option value="2026-10-16">16/10/2026</option><option value="2026-10-23">23/10/2026</option><option value="2026-10-30">30/10/2026</option><option value="2026-11-06">06/11/2026</option><option value="2026-11-13">13/11/2026</option><option value="2026-11-23">23/11/2026</option><option value="2026-11-27">27/11/2026</option></select>
+      </label>
+      <label>Até (atual)
+        <input type="text" id="toDate" value="04/12/2026" readonly="" style="background:#F7F5F4">
+      </label>
+      <label>Filtro de setor (gráficos)
+        <select id="sectorChartFilter" onchange="renderCharts()">
+          <option value="all">Toda a empresa</option>
+          <option value="comercial">Comercial</option>
+          <option value="dados">Dados</option>
+          <option value="estoque">Estoque</option>
+          <option value="marketing">Marketing</option>
+          <option value="td">T&amp;D</option>
+          <option value="ti">TI</option>
+        </select>
+      </label>
+    </div>
+    <p class="legend">Pontuação de produtividade: <b>+2</b> se avançou &gt;10 p.p. · <b>+1</b> se avançou até 10 p.p. · <b>0</b> se estático · <b>−1</b> se regrediu. Selecione a data inicial para recalcular deltas, KPIs e gráficos.</p>
+  </div>
+
+  <div class="kpis" id="kpiRow">
+    <div class="kpi"><b>30</b><span>No radar</span></div>
+    <div class="kpi"><b style="color:var(--danger)">2</b><span>Atenção</span></div>
+    <div class="kpi"><b style="color:var(--ok)">3</b><span>Avançaram</span></div>
+    <div class="kpi"><b style="color:var(--soft)">16</b><span>Sem alteração</span></div>
+    <div class="kpi"><b style="color:var(--ok)">9</b><span>Concluídos</span></div></div>
+  <div class="alert ok" id="alertOk"><strong>Avanços (desde 27/11/2026):</strong> Book 0%→100% (Italo, temáticas fechadas) · Sala 2ª 75%→80% (Loja 74 100%) · Sala 1ª 83%→86% (atrasadas 8→2) · Farmácia Popular 28%→32%</div>
+  <div class="alert risk" id="alertRisk"><strong>Riscos / ação imediata:</strong> CRM — ROCK 0% (Italo, prazo vencido · posição até 07/12) · Dark Store — 5 atrasadas com Matheus · Comunicação 360 — só falta distribuição merchandising 0/5 (Lucas/Ednaldo) · WMS Go Live 0/11 (Raphael/Pedro/Matheus) · 360 GC mix e baixo giro 0% (Matheus) · 2ª Etapa 20 atrasadas (Loja 57 em 0%)</div>
+
+  <div class="charts no-print">
+    <div class="chart-box">
+      <h3>Produtividade por setor (pontos)</h3>
+      <canvas id="chartProd" width="615" height="300" style="display: block; box-sizing: border-box; height: 240px; width: 492px;"></canvas>
+    </div>
+    <div class="chart-box">
+      <h3>Avanço · Estático · Regressão · Novos</h3>
+      <canvas id="chartMove" width="615" height="300" style="display: block; box-sizing: border-box; height: 240px; width: 492px;"></canvas>
+    </div>
+  </div>
+  <div class="panel-box no-print" id="scoreDetail">
+    <h3>Detalhe da pontuação (desde 27/11/2026)</h3>
+    <table class="score-table">
+      <thead><tr><th>Setor</th><th>Projetos</th><th>Pontos</th><th>Avançaram</th><th>Estáticos</th><th>Regrediram</th><th>Novos</th></tr></thead>
+      <tbody><tr><td>Comercial</td><td>8</td><td><b>3</b></td><td>3</td><td>5</td><td>0</td><td>0</td></tr><tr><td>Dados</td><td>4</td><td><b>0</b></td><td>0</td><td>4</td><td>0</td><td>0</td></tr><tr><td>Estoque</td><td>5</td><td><b>0</b></td><td>0</td><td>5</td><td>0</td><td>0</td></tr><tr><td>Marketing</td><td>11</td><td><b>2</b></td><td>1</td><td>10</td><td>0</td><td>0</td></tr><tr><td>T&amp;D</td><td>1</td><td><b>0</b></td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>TI</td><td>1</td><td><b>0</b></td><td>0</td><td>1</td><td>0</td><td>0</td></tr></tbody>
+    </table></div>
+
+  <div class="toolbar no-print">
+    <input type="search" id="searchBox" placeholder="Buscar projeto..." oninput="applyFilters()">
+    <select id="statusFilter" onchange="applyFilters()">
+      <option value="all">Todos os status</option>
+      <option value="Atenção">Atenção</option>
+      <option value="Avançou">Avançou</option>
+      <option value="Sem alteração">Sem alteração</option>
+      <option value="Concluído">Concluído</option>
+    </select>
+  </div>
+
+  <div class="tabs no-print">
+    <button class="tab active" onclick="showTab('todos',this)">Todos</button>
+    <button class="tab" onclick="showTab('comercial',this)">Comercial</button>
+    <button class="tab" onclick="showTab('dados',this)">Dados</button>
+    <button class="tab" onclick="showTab('estoque',this)">Estoque</button>
+    <button class="tab" onclick="showTab('marketing',this)">Marketing</button>
+    <button class="tab" onclick="showTab('td',this)">T&amp;D</button>
+    <button class="tab" onclick="showTab('ti',this)">TI</button>
+  </div>
+
+  <div class="panel active" id="tab-todos"><div id="allCards"><h2 class="sec" data-sec="comercial">Comercial</h2><div class="proj" id="all-comercial-0" data-status="Avançou" data-name="sala farmacêutica – 3ª etapa / farmácia popular (19 lojas)" data-risk="1" data-pid="fp3">
+    <div class="proj-h" onclick="document.getElementById('all-comercial-0').classList.toggle('open')">
+      <div class="name">Sala Farmacêutica – 3ª Etapa / Farmácia Popular (19 lojas)</div>
+      <span class="badge b-ok">Avançou</span>
+      <div class="right"><div class="pct">32,00%</div><div class="delta up">↑ +4,35 p.p.</div></div>
+    </div>
+    <div class="bar ok"><i style="width:32%"></i></div>
+    <div class="proj-b">
+      <p class="legend">Base 27/11/2026: 27,65% → agora 32,00%</p>
+      <p><span class="label">Situação atual:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Subiu de 27,65% (27/11) para 32,00%. Dono: Ivan. Responsável: Victor Luiz. Previsão: 31/12/2026. Custo total ~R$ 77 mil. 19 tarefas atrasadas, quase todas de material da sala. Lojas ainda em 0% no checklist (0/12 ou 0/14): 38, 35, 23, 19, 50, 58, 47, 49 e outras. Lojas com avanço parcial: 78 (76,9%), 84 (83,3%), 56 e 39 (75%), 77 (72,7%), 62 (63,6%).</p>
+      <p><span class="label">O que impacta avanço / atraso:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">19 atrasadas concentradas em material da sala zerado o fluxo existe (lojas parciais avançaram), mas o lote em 0% não foi priorizado.
+Sem responsável nominal por loja no painel.
+Prazo 31/12 exige ritmo semanal de liberação de material.</p>
+      <p><span class="label">Sugestão de encaminhamento:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Victor Luiz: publicar hoje a fila das lojas em 0% (38, 35, 23, 19, 50, 58, 47, 49…) com data de entrega de material por unidade. Ivan/GF: confirmar capacidade de abastecimento do lote crítico até 15/12. Checkpoint sexta com % de lojas que saíram de 0%.</p>
+    </div>
+  </div><div class="proj" id="all-comercial-1" data-status="Avançou" data-name="sala farmacêutica – 2ª etapa (28 lojas) e sala de vacinação – loja 187" data-risk="0" data-pid="s2">
+    <div class="proj-h" onclick="document.getElementById('all-comercial-1').classList.toggle('open')">
+      <div class="name">Sala Farmacêutica – 2ª Etapa (28 lojas) e Sala de Vacinação – Loja 187</div>
+      <span class="badge b-ok">Avançou</span>
+      <div class="right"><div class="pct">80,30%</div><div class="delta up">↑ +4,89 p.p.</div></div>
+    </div>
+    <div class="bar ok"><i style="width:80.3%"></i></div>
+    <div class="proj-b">
+      <p class="legend">Base 27/11/2026: 75,41% → agora 80,30%</p>
+      <p><span class="label">Situação atual:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Subiu de 75,41% (27/11) para 80,30%. Atrasadas caíram de 24 para 20. Dono: Ivan. Responsáveis: Ivan / Victor Luiz. Previsão: 31/12. Custo total ~R$ 106 mil. 100%: lojas 123, 88, 187, 74 (10/10), 64, 161, 20 (11/11), 76. Críticas em atraso: Loja 57 em 0% (0/2); Lojas 82 e 115 em 50% (2/4); Loja 31 em 62,5% (5/8); Lojas 61 e 21 em 71,4% (5/7); Loja 51 em 66,7% (4/6).</p>
+      <p><span class="label">O que impacta avanço / atraso:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Avanço veio do fechamento de checklists (74, 64, 161, 20, 76 em 100%) e da queda 24→20 atrasadas.
+Loja 57 continua zerada pior unidade da 2ª etapa.
+Ainda 20 atrasadas: o % sobe, mas o volume de atraso segue alto para o prazo 31/12.</p>
+      <p><span class="label">Sugestão de encaminhamento:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Ivan/Victor: (1) destravar Loja 57 (material 0/2) com dono e data nesta semana; (2) completar 82 e 115 (faltam 2 itens cada). Cobrar GF/Admin lista de material pendente por loja até sexta.</p>
+    </div>
+  </div><div class="proj open" id="all-comercial-2" data-status="Avançou" data-name="sala farmacêutica – 1ª etapa (13 lojas)" data-risk="0" data-pid="s1">
+    <div class="proj-h" onclick="document.getElementById('all-comercial-2').classList.toggle('open')">
+      <div class="name">Sala Farmacêutica – 1ª Etapa (13 lojas)</div>
+      <span class="badge b-ok">Avançou</span>
+      <div class="right"><div class="pct">85,79%</div><div class="delta up">↑ +2,38 p.p.</div></div>
+    </div>
+    <div class="bar ok"><i style="width:85.79%"></i></div>
+    <div class="proj-b">
+      <p class="legend">Base 27/11/2026: 83,41% → agora 85,79%</p>
+      <p><span class="label">Situação atual:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Subiu de 83,41% (27/11) para 85,79%. Atrasadas estáveis em 2. Responsável: Ivan Victor Luiz. Previsão: 31/12. 100%: 168, 155 (concluída em 04/12), 172, 160, 164, 185, 159. Em aberto: Loja 42 (75%, 6/8), Loja 102 (83,3%, 5/6), Loja 103 (50%, 1/2), Loja 34 (66,7%, 2/3), Loja 111 (80%, 8/10), Loja 48 (81,8%, 9/11, atrasada). Tarefa 'Abertura das salas' em 50% (3/6, atrasada). Curso de injetáveis 100%.</p>
+      <p><span class="label">O que impacta avanço / atraso:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Loja 155 foi marcada concluída em 04/12 avanço recente confirmado.
+Loja 103 (1/2) e Loja 42 (6/8) são as travas mais baratas de fechar.
+Tarefa 'Abertura das salas' em 3/6 indica que parte das salas ainda não está operando de fato.</p>
+      <p><span class="label">Sugestão de encaminhamento:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Ivan: fechar Loja 103 (1 item) e Loja 42 (2 itens) até 10/12. Em seguida 34, 111 e 48. Atualizar a tarefa 'Abertura das salas' (3/6) com quais unidades já faturam. Meta: 1ª etapa ≥95% até 20/12.</p>
+    </div>
+  </div><div class="proj" id="all-comercial-3" data-status="Sem alteração" data-name="projeto 360 gc – 1ª etapa (215 produtos / mercado r$ 455 mil)" data-risk="1" data-pid="gc360">
+    <div class="proj-h" onclick="document.getElementById('all-comercial-3').classList.toggle('open')">
+      <div class="name">Projeto 360 GC – 1ª Etapa (215 produtos / mercado R$ 455 mil)</div>
+      <span class="badge b-sem">Sem alteração</span>
+      <div class="right"><div class="pct">33,33%</div><div class="delta flat">→ 0 p.p.</div></div>
+    </div>
+    <div class="bar "><i style="width:33.33%"></i></div>
+    <div class="proj-b">
+      <p class="legend">Base 27/11/2026: 33,33% → agora 33,33%</p>
+      <p><span class="label">Situação atual:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Estável em 33,33%, atrasado, 2 tarefas atrasadas. Responsáveis do projeto: Ivan Victor Luiz. Execução das tarefas: Matheus. (1) IQVIA 100% (5/5, concluída 23/11); (2) Revisar mix e sortimento por loja 0%, atrasada, prazo 30/11, Matheus; (3) Identificar e bloquear itens sem venda/baixo giro 0%, atrasada, prazo 30/11, Matheus. Previsão do projeto 30/11 já vencida.</p>
+      <p><span class="label">O que impacta avanço / atraso:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Só a IQVIA sustenta os 33%. Mix e bloqueio de baixo giro que geram resultado de margem estão zerados e atrasados.
+Responsável das frentes abertas: Matheus.
+Prazo vencido exige reprogramação formal no BIP.</p>
+      <p><span class="label">Sugestão de encaminhamento:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Cobrar Matheus até 10/12: lista de revisão de mix por loja/cluster e lista de itens para bloqueio. Ivan: reprogramar prazo no BIP (sugestão 20/12) e fazer checkpoint na sexta.</p>
+    </div>
+  </div><div class="proj" id="all-comercial-4" data-status="Sem alteração" data-name="dermoconsultora – 3ª loja do shopping de maceió" data-risk="0" data-pid="dermo_c">
+    <div class="proj-h" onclick="document.getElementById('all-comercial-4').classList.toggle('open')">
+      <div class="name">Dermoconsultora – 3ª Loja do Shopping de Maceió</div>
+      <span class="badge b-sem">Sem alteração</span>
+      <div class="right"><div class="pct">55,57%</div><div class="delta flat">→ 0 p.p.</div></div>
+    </div>
+    <div class="bar "><i style="width:55.57%"></i></div>
+    <div class="proj-b">
+      <p class="legend">Base 27/11/2026: 55,57% → agora 55,57%</p>
+      <p><span class="label">Situação atual:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Estável em 55,57%, atrasado (prazo original 30/09). Responsáveis: Ivan Victor Luiz. Custo R$ 10,5 mil. Tarefas: Comissão diferenciada 100% (09/10); Treinamento específico de dermo e perfumes 0% (checklist 0/5, atrasada desde 30/09, sem responsável nominal); Contrato 3 pessoas e treinar lojas 52-124-179 em 66,7% (2/3, atrasada).</p>
+      <p><span class="label">O que impacta avanço / atraso:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Treinamento 0/5 é o bloqueio principal sem isso o piloto não opera.
+Contrato/treinamento nas lojas 52, 124 e 179 falta 1 item (2/3).
+Mais de 2 meses após o prazo original sem movimento nas frentes críticas.</p>
+      <p><span class="label">Sugestão de encaminhamento:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Ivan: nomear responsável do treinamento (0/5) e data até 12/12. Fechar o 3º item do contrato das lojas 52-124-179 na mesma rodada. Se depender de RH/Admin, escalar por escrito hoje.</p>
+    </div>
+  </div><div class="proj" id="all-comercial-5" data-status="Sem alteração" data-name="aumento de vendas de dermo (+15% até dezembro)" data-risk="0" data-pid="dermo15">
+    <div class="proj-h" onclick="document.getElementById('all-comercial-5').classList.toggle('open')">
+      <div class="name">Aumento de Vendas de Dermo (+15% até dezembro)</div>
+      <span class="badge b-sem">Sem alteração</span>
+      <div class="right"><div class="pct">62,50%</div><div class="delta flat">→ 0 p.p.</div></div>
+    </div>
+    <div class="bar "><i style="width:62.5%"></i></div>
+    <div class="proj-b">
+      <p class="legend">Base 27/11/2026: 62,50% → agora 62,50%</p>
+      <p><span class="label">Situação atual:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Estável em 62,50%. Responsáveis: Ivan Victor Luiz. Tarefas: Acompanhamento de vendas 50% (checklist 2/4, meta +R$ 62 mil/mês, Compras); Analisar Market share por laboratórios 0%, atrasada desde 31/10, sem responsável nominal; Definir marcas prioritárias 100% (Matheus, 23/11); Mapear dermatologistas e clínicas 100% (Matheus, 23/11). Previsão: 31/12/2026.</p>
+      <p><span class="label">O que impacta avanço / atraso:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Marcas e mapa de clínicas já fechados em 23/11 sustentam o salto anterior para 62,5%.
+Market share 0% atrasada desde 31/10 é a trava atual sem dono no painel.
+Acompanhamento de vendas em 2/4: falta metade do checklist para cravar o +R$ 62 mil/mês.</p>
+      <p><span class="label">Sugestão de encaminhamento:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Ivan: nomear dono da tarefa Market share e concluir até 10/12. Matheus/Compras: completar os 2 itens restantes do checklist de Acompanhamento de vendas. Meta semanal de faturamento dermo até o fim de dezembro.</p>
+    </div>
+  </div><div class="proj" id="all-comercial-6" data-status="Sem alteração" data-name="aumento de vendas de glp1 - meta mensal (r$ 3,985 mi → r$ 4,585 mi)" data-risk="0" data-pid="glp1">
+    <div class="proj-h" onclick="document.getElementById('all-comercial-6').classList.toggle('open')">
+      <div class="name">Aumento de Vendas de GLP1 - Meta mensal (R$ 3,985 mi → R$ 4,585 mi)</div>
+      <span class="badge b-sem">Sem alteração</span>
+      <div class="right"><div class="pct">77,77%</div><div class="delta flat">→ 0 p.p.</div></div>
+    </div>
+    <div class="bar "><i style="width:77.77%"></i></div>
+    <div class="proj-b">
+      <p class="legend">Base 27/11/2026: 77,77% → agora 77,77%</p>
+      <p><span class="label">Situação atual:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Estável em 77,77%. Dono: Ivan. Responsável: Victor Luiz. Previsão: 31/12/2026. Tarefas: (1) Acompanhar vendas mensais para entregar a meta 33,3% (checklist 1/3), meta de aumentar R$ 200 mil/mês; (2) Separar produtos por supervisor e estado e enviar para busca de médicos 100% (concluída em 28/09); (3) Analisar vendas de mercado e produtos para cadastrar 100% (concluída em 21/09). Metas por supervisor na descrição do projeto: Anderson R$ 314 mil · Leonardo R$ 157 mil · Paulo R$ 86 mil · Clebinho R$ 47 mil.</p>
+      <p><span class="label">O que impacta avanço / atraso:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">O percentual reflete a tarefa de acompanhamento mensal ainda em 1/3 só parte do ciclo foi marcada.
+Separação por supervisor/estado e análise de mercado já estão concluídas; a execução comercial está na mão dos supervisores.
+Sem atualizar o checklist mensal de vendas, o projeto não sobe de 77,77%.</p>
+      <p><span class="label">Sugestão de encaminhamento:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Victor Luiz: (1) lançar no checklist o realizado do mês vigente vs meta de +R$ 200 mil; (2) cobrar Anderson, Leonardo, Paulo e Clebinho o status das metas nominais (314 / 157 / 86 / 47) até 10/12; (3) registrar no BIP o gap por supervisor.</p>
+    </div>
+  </div><div class="proj" id="all-comercial-7" data-status="Sem alteração" data-name="oncológicos e medicamentos especiais" data-risk="0" data-pid="onco">
+    <div class="proj-h" onclick="document.getElementById('all-comercial-7').classList.toggle('open')">
+      <div class="name">Oncológicos e Medicamentos Especiais</div>
+      <span class="badge b-sem">Sem alteração</span>
+      <div class="right"><div class="pct">77,77%</div><div class="delta flat">→ 0 p.p.</div></div>
+    </div>
+    <div class="bar "><i style="width:77.77%"></i></div>
+    <div class="proj-b">
+      <p class="legend">Base 27/11/2026: 77,77% → agora 77,77%</p>
+      <p><span class="label">Situação atual:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Estável em 77,77%. Responsáveis: Ivan Victor Luiz. Tarefas: META VENDA ONCOLÓGICOS 33,3% (checklist 1/3 só Outubro marcado; Novembro e Dezembro abertos; departamento Compras); Definir medicamentos 100% (3/3, Matheus, 23/10); Mapear laboratório/médicos/clínicas 100% (2/2, Matheus, 09/10). Anexos: medicos_oncologistas_clinicas.xlsx e ONCOLOGICOS (2).xlsx (Ivan, 18/09). Previsão: 30/01/2027.</p>
+      <p><span class="label">O que impacta avanço / atraso:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">77,77% reflete a meta mensal com só Outubro concluído no checklist.
+Base de medicamentos e médicos está pronta (anexos no projeto).
+Gargalo: atualizar e perseguir o checklist mensal de venda (Nov e Dez).</p>
+      <p><span class="label">Sugestão de encaminhamento:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Victor Luiz/Compras: lançar no checklist o realizado de novembro assim que fechar no DRE. Matheus/Ivan: usar a lista de médicos anexada para agenda de visitação de dezembro (meta checklist R$ 312 mil).</p>
+    </div>
+  </div><h2 class="sec" data-sec="dados">Dados</h2><div class="proj" id="all-dados-0" data-status="Sem alteração" data-name="painel de transparência do fornecedor" data-risk="0" data-pid="painel">
+    <div class="proj-h" onclick="document.getElementById('all-dados-0').classList.toggle('open')">
+      <div class="name">Painel de Transparência do Fornecedor</div>
+      <span class="badge b-sem">Sem alteração</span>
+      <div class="right"><div class="pct">75,00%</div><div class="delta flat">→ 0 p.p.</div></div>
+    </div>
+    <div class="bar "><i style="width:75%"></i></div>
+    <div class="proj-b">
+      <p class="legend">Base 27/11/2026: 75,00% → agora 75,00%</p>
+      <p><span class="label">Situação atual:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Permanece em 75%, status atrasado. Etapa restante apontada nas leituras anteriores: Painel de Gestão de Campanhas.</p>
+      <p><span class="label">O que impacta avanço / atraso:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Sem evolução desde 27/11. Projeto atrasado bloqueia visão de trade/verba/acordo comercial.</p>
+      <p><span class="label">Sugestão de encaminhamento:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Cobrar do responsável de Dados a conclusão do Painel de Gestão de Campanhas com data nesta semana.</p>
+    </div>
+  </div><div class="proj" id="all-dados-1" data-status="Concluído" data-name="educa permanente" data-risk="0" data-pid="educa">
+      <div class="proj-h" onclick="document.getElementById('all-dados-1').classList.toggle('open')">
+        <div class="name">Educa Permanente</div>
+        <span class="badge b-ok">Concluído</span>
+        <div class="right"><div class="pct">100,00%</div><div class="delta flat">→ 0 p.p.</div></div>
+      </div>
+      <div class="bar ok"><i style="width:100%"></i></div>
+      <div class="proj-b"><p><span class="label">Situação atual:</span> Concluído.</p>
+        <p class="legend">Base 27/11/2026: 100,00%</p>
+      </div>
+    </div><div class="proj" id="all-dados-2" data-status="Concluído" data-name="diferença de preço" data-risk="0" data-pid="diff">
+      <div class="proj-h" onclick="document.getElementById('all-dados-2').classList.toggle('open')">
+        <div class="name">Diferença de Preço</div>
+        <span class="badge b-ok">Concluído</span>
+        <div class="right"><div class="pct">100,00%</div><div class="delta flat">→ 0 p.p.</div></div>
+      </div>
+      <div class="bar ok"><i style="width:100%"></i></div>
+      <div class="proj-b"><p><span class="label">Situação atual:</span> Concluído.</p>
+        <p class="legend">Base 27/11/2026: 100,00%</p>
+      </div>
+    </div><div class="proj" id="all-dados-3" data-status="Concluído" data-name="controle de devolução" data-risk="0" data-pid="devol">
+      <div class="proj-h" onclick="document.getElementById('all-dados-3').classList.toggle('open')">
+        <div class="name">Controle de Devolução</div>
+        <span class="badge b-ok">Concluído</span>
+        <div class="right"><div class="pct">100,00%</div><div class="delta flat">→ 0 p.p.</div></div>
+      </div>
+      <div class="bar ok"><i style="width:100%"></i></div>
+      <div class="proj-b"><p><span class="label">Situação atual:</span> Concluído.</p>
+        <p class="legend">Base 27/11/2026: 100,00%</p>
+      </div>
+    </div><h2 class="sec" data-sec="estoque">Estoque</h2><div class="proj" id="all-estoque-0" data-status="Atenção" data-name="implantação da dark store" data-risk="1" data-pid="dark">
+    <div class="proj-h" onclick="document.getElementById('all-estoque-0').classList.toggle('open')">
+      <div class="name">Implantação da Dark Store</div>
+      <span class="badge b-att">Atenção</span>
+      <div class="right"><div class="pct">6,25%</div><div class="delta flat">→ 0 p.p.</div></div>
+    </div>
+    <div class="bar att"><i style="width:6.25%"></i></div>
+    <div class="proj-b">
+      <p class="legend">Base 27/11/2026: 6,25% → agora 6,25%</p>
+      <p><span class="label">Situação atual:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Permanece em 6,25%, com 5 tarefas atrasadas (volume de atraso aumentou). Tarefas Matheus: Benchmarking necessidades/custos (parcial com anexo Promofarma); Definir local/estrutura 0% atrasada (prazo 30/11); Definir mix digital 0% atrasada; Dimensionar estoque/equipe 0%; Fluxo separação/expedição 0% atrasada; Integrar canais 0% atrasada; Monitorar ruptura/NS 0% atrasada. Previsão inicial já estourada em várias frentes.</p>
+      <p><span class="label">O que impacta avanço / atraso:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">5 atrasadas quase toda a cadeia operacional da Dark Store está zerada.
+Único avanço histórico foi o benchmarking (anexo). Local, mix, estoque, fluxo e integração não começaram de fato.
+Responsável único Matheus concentra todo o risco.</p>
+      <p><span class="label">Sugestão de encaminhamento:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Matheus + Estoque: em 48h, (1) decisão de local/estrutura ou escalate se depende de diretoria; (2) datas realistas no BIP para mix e fluxo. Ivan/Diretoria: validar se o projeto segue neste semestre ou entra em reescopo.</p>
+    </div>
+  </div><div class="proj" id="all-estoque-1" data-status="Sem alteração" data-name="aumentar a produtividade (600 → 900 unds/colaborador)" data-risk="1" data-pid="prod">
+    <div class="proj-h" onclick="document.getElementById('all-estoque-1').classList.toggle('open')">
+      <div class="name">Aumentar a Produtividade (600 → 900 unds/colaborador)</div>
+      <span class="badge b-sem">Sem alteração</span>
+      <div class="right"><div class="pct">47,22%</div><div class="delta flat">→ 0 p.p.</div></div>
+    </div>
+    <div class="bar "><i style="width:47.22%"></i></div>
+    <div class="proj-b">
+      <p class="legend">Base 27/11/2026: 47,22% → agora 47,22%</p>
+      <p><span class="label">Situação atual:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Estável em 47,22%, com 1 tarefa atrasada no painel. Meta 600→900 unds/colaborador. Sem evidência de novos ciclos de medição fechados no período.</p>
+      <p><span class="label">O que impacta avanço / atraso:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">1 atrasada mantém o projeto no radar.
+Sem rotina semanal de indicador, o % não anda.</p>
+      <p><span class="label">Sugestão de encaminhamento:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Operações/Estoque: publicar indicador unds/colab da semana e tratar a tarefa atrasada com responsável e data até 12/12.</p>
+    </div>
+  </div><div class="proj" id="all-estoque-2" data-status="Concluído" data-name="aumentar o nível de serviço do cd (87% → 91%)" data-risk="0" data-pid="nscd">
+      <div class="proj-h" onclick="document.getElementById('all-estoque-2').classList.toggle('open')">
+        <div class="name">Aumentar o Nível de Serviço do CD (87% → 91%)</div>
+        <span class="badge b-ok">Concluído</span>
+        <div class="right"><div class="pct">100,00%</div><div class="delta flat">→ 0 p.p.</div></div>
+      </div>
+      <div class="bar ok"><i style="width:100%"></i></div>
+      <div class="proj-b"><p><span class="label">Situação atual:</span> Concluído.</p>
+        <p class="legend">Base 27/11/2026: 100,00%</p>
+      </div>
+    </div><div class="proj" id="all-estoque-3" data-status="Concluído" data-name="projeto nível de serviço" data-risk="0" data-pid="ns">
+      <div class="proj-h" onclick="document.getElementById('all-estoque-3').classList.toggle('open')">
+        <div class="name">Projeto Nível de Serviço</div>
+        <span class="badge b-ok">Concluído</span>
+        <div class="right"><div class="pct">100,00%</div><div class="delta flat">→ 0 p.p.</div></div>
+      </div>
+      <div class="bar ok"><i style="width:100%"></i></div>
+      <div class="proj-b"><p><span class="label">Situação atual:</span> Concluído.</p>
+        <p class="legend">Base 27/11/2026: 100,00%</p>
+      </div>
+    </div><div class="proj" id="all-estoque-4" data-status="Concluído" data-name="3 milhões em parados 180 dias" data-risk="0" data-pid="parados">
+      <div class="proj-h" onclick="document.getElementById('all-estoque-4').classList.toggle('open')">
+        <div class="name">3 Milhões em Parados 180 dias</div>
+        <span class="badge b-ok">Concluído</span>
+        <div class="right"><div class="pct">100,00%</div><div class="delta flat">→ 0 p.p.</div></div>
+      </div>
+      <div class="bar ok"><i style="width:100%"></i></div>
+      <div class="proj-b"><p><span class="label">Situação atual:</span> Concluído.</p>
+        <p class="legend">Base 27/11/2026: 100,00%</p>
+      </div>
+    </div><h2 class="sec" data-sec="marketing">Marketing</h2><div class="proj" id="all-marketing-0" data-status="Atenção" data-name="crm" data-risk="1" data-pid="crm">
+    <div class="proj-h" onclick="document.getElementById('all-marketing-0').classList.toggle('open')">
+      <div class="name">CRM</div>
+      <span class="badge b-att">Atenção</span>
+      <div class="right"><div class="pct">0,00%</div><div class="delta flat">→ 0 p.p.</div></div>
+    </div>
+    <div class="bar att"><i style="width:0%"></i></div>
+    <div class="proj-b">
+      <p class="legend">Base 27/11/2026: 0,00% → agora 0,00%</p>
+      <p><span class="label">Situação atual:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Permanece em 0%, prazo 30/11 vencido, 2 tarefas atrasadas. (1) Assinatura do contrato ROCK 0%, pré-requisito de kickoff e integração, sem responsável nominal além de Italo no projeto; (2) Criação do material de treinamento dos colaboradores 0%, responsável Lucas (script de atendimento + vídeo para Educa Permanente).</p>
+      <p><span class="label">O que impacta avanço / atraso:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Sem assinatura ROCK o restante do CRM fica bloqueado (kickoff e integração técnica não começam).
+Material de treinamento também em 0% pode adiantar em paralelo se o contrato estiver em negociação.
+Prazo estourado: precisa de reprogramação formal no BIP e posicionamento à diretoria.</p>
+      <p><span class="label">Sugestão de encaminhamento:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Italo: até 07/12, posicionamento escrito sobre status do contrato ROCK (assinado / em assinatura / travado e por quê). Se travado, reprogramar prazo no BIP e comunicar. Lucas: se o contrato estiver iminente, preparar rascunho do material de treinamento para não perder tempo após a assinatura.</p>
+    </div>
+  </div><div class="proj" id="all-marketing-1" data-status="Sem alteração" data-name="pedido para retirada com pagamento em loja" data-risk="1" data-pid="pedido">
+    <div class="proj-h" onclick="document.getElementById('all-marketing-1').classList.toggle('open')">
+      <div class="name">Pedido para Retirada com Pagamento em Loja</div>
+      <span class="badge b-sem">Sem alteração</span>
+      <div class="right"><div class="pct">0,00%</div><div class="delta flat">→ 0 p.p.</div></div>
+    </div>
+    <div class="bar "><i style="width:0%"></i></div>
+    <div class="proj-b">
+      <p class="legend">Base 27/11/2026: 0,00% → agora 0,00%</p>
+      <p><span class="label">Situação atual:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">0% desde as primeiras leituras. Sem tarefas em execução visível.</p>
+      <p><span class="label">O que impacta avanço / atraso:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Projeto no radar sem início formal.</p>
+      <p><span class="label">Sugestão de encaminhamento:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Marketing: confirmar se o projeto segue no plano 2026. Se sim, criar 1ª tarefa e data de kickoff; se não, suspender no BIP.</p>
+    </div>
+  </div><div class="proj" id="all-marketing-2" data-status="Sem alteração" data-name="captação de receitas" data-risk="1" data-pid="capt">
+    <div class="proj-h" onclick="document.getElementById('all-marketing-2').classList.toggle('open')">
+      <div class="name">Captação de Receitas</div>
+      <span class="badge b-sem">Sem alteração</span>
+      <div class="right"><div class="pct">0,00%</div><div class="delta flat">→ 0 p.p.</div></div>
+    </div>
+    <div class="bar "><i style="width:0%"></i></div>
+    <div class="proj-b">
+      <p class="legend">Base 27/11/2026: 0,00% → agora 0,00%</p>
+      <p><span class="label">Situação atual:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">0%. Checklist sem ciclos marcados.</p>
+      <p><span class="label">O que impacta avanço / atraso:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Sem rotina semanal o projeto não sai do zero.</p>
+      <p><span class="label">Sugestão de encaminhamento:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Responsável: iniciar checklist semanal de captação com meta e dono até 10/12.</p>
+    </div>
+  </div><div class="proj" id="all-marketing-3" data-status="Sem alteração" data-name="chat commerce e chat bot ia" data-risk="1" data-pid="chat">
+    <div class="proj-h" onclick="document.getElementById('all-marketing-3').classList.toggle('open')">
+      <div class="name">Chat Commerce e Chat BOT IA</div>
+      <span class="badge b-sem">Sem alteração</span>
+      <div class="right"><div class="pct">33,33%</div><div class="delta flat">→ 0 p.p.</div></div>
+    </div>
+    <div class="bar "><i style="width:33.33%"></i></div>
+    <div class="proj-b">
+      <p class="legend">Base 27/11/2026: 33,33% → agora 33,33%</p>
+      <p><span class="label">Situação atual:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Estável em 33,33%. Análise FastZap vs internalização ainda não refletida em avanço percentual.</p>
+      <p><span class="label">O que impacta avanço / atraso:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Sem fechamento da decisão FastZap vs internalização o projeto fica estático.</p>
+      <p><span class="label">Sugestão de encaminhamento:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Marketing/TI: agenda de decisão sobre FastZap vs internalização com ata e próximo passo no BIP até 12/12.</p>
+    </div>
+  </div><div class="proj" id="all-marketing-4" data-status="Sem alteração" data-name="migração inteliger (carteira digital) – site e aplicativo" data-risk="1" data-pid="inteliger">
+    <div class="proj-h" onclick="document.getElementById('all-marketing-4').classList.toggle('open')">
+      <div class="name">Migração Inteliger (Carteira Digital) – Site e Aplicativo</div>
+      <span class="badge b-sem">Sem alteração</span>
+      <div class="right"><div class="pct">40,48%</div><div class="delta flat">→ 0 p.p.</div></div>
+    </div>
+    <div class="bar "><i style="width:40.48%"></i></div>
+    <div class="proj-b">
+      <p class="legend">Base 27/11/2026: 40,48% → agora 40,48%</p>
+      <p><span class="label">Situação atual:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Estável em 40,48%. Pendências de homologação e integração ainda no caminho.</p>
+      <p><span class="label">O que impacta avanço / atraso:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Sem lista clara de pendências técnicas o % tende a ficar parado.</p>
+      <p><span class="label">Sugestão de encaminhamento:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">TI: publicar lista de pendências de homologação com dono e data; meta de avanço mensurável até 20/12.</p>
+    </div>
+  </div><div class="proj" id="all-marketing-5" data-status="Sem alteração" data-name="material de comunicação geral – todas as lojas" data-risk="0" data-pid="matcom">
+    <div class="proj-h" onclick="document.getElementById('all-marketing-5').classList.toggle('open')">
+      <div class="name">Material de Comunicação Geral – Todas as Lojas</div>
+      <span class="badge b-sem">Sem alteração</span>
+      <div class="right"><div class="pct">60,00%</div><div class="delta flat">→ 0 p.p.</div></div>
+    </div>
+    <div class="bar "><i style="width:60%"></i></div>
+    <div class="proj-b">
+      <p class="legend">Base 27/11/2026: 60,00% → agora 60,00%</p>
+      <p><span class="label">Situação atual:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Estável em 60%, com 2 tarefas atrasadas. Concluídas: Revisão comunicação externa (4/4), Revisão interna (11/11, 23/11), Definir material padrão (2/2, Italo). Em aberto e atrasadas: Levantamento das necessidades das lojas (0%, Lucas/Italo, prazo 30/11) e Criação do cronograma de aplicação de lojas (0%, Lucas/Italo, prazo 30/11).</p>
+      <p><span class="label">O que impacta avanço / atraso:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">As 3 frentes de preparação estão 100%. O projeto só não avança porque levantamento e cronograma não saíram do zero.
+2 atrasadas no painel prazo 30/11 vencido.
+Responsáveis: Lucas e Italo.</p>
+      <p><span class="label">Sugestão de encaminhamento:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Lucas/Italo: entregar nesta semana o levantamento de necessidades (amostra mínima de lojas se não der 100%) e a 1ª versão do cronograma de aplicação. Sem isso o material padrão não vira execução em loja.</p>
+    </div>
+  </div><div class="proj" id="all-marketing-6" data-status="Sem alteração" data-name="comunicação 360 – baixe o app" data-risk="0" data-pid="com360">
+    <div class="proj-h" onclick="document.getElementById('all-marketing-6').classList.toggle('open')">
+      <div class="name">Comunicação 360 – Baixe o App</div>
+      <span class="badge b-sem">Sem alteração</span>
+      <div class="right"><div class="pct">87,50%</div><div class="delta flat">→ 0 p.p.</div></div>
+    </div>
+    <div class="bar "><i style="width:87.5%"></i></div>
+    <div class="proj-b">
+      <p class="legend">Base 27/11/2026: 87,50% → agora 87,50%</p>
+      <p><span class="label">Situação atual:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Estável em 87,50%, atrasado. 7 de 8 tarefas em 100%. Única aberta: Distribuição do material de merchandising 0% (checklist 0/5), atrasada desde 25/10, responsáveis cd Ednaldo / Lucas. Previsão original do projeto era 15/10.</p>
+      <p><span class="label">O que impacta avanço / atraso:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Único bloqueio para 100%: distribuição do merchandising (0/5).
+Roteiro TV, comunicação interna, TVs indoor, spots, mídias, desenvolvimento e produção já concluídos.
+Atraso de distribuição desde 25/10 quase 6 semanas.</p>
+      <p><span class="label">Sugestão de encaminhamento:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Lucas + cd Ednaldo: concluir os 5 itens do checklist de distribuição até 10/12. Italo: cobrar status diário até fechar é o único item que impede a conclusão do projeto.</p>
+    </div>
+  </div><div class="proj" id="all-marketing-7" data-status="Sem alteração" data-name="advantage" data-risk="0" data-pid="adv">
+    <div class="proj-h" onclick="document.getElementById('all-marketing-7').classList.toggle('open')">
+      <div class="name">Advantage</div>
+      <span class="badge b-sem">Sem alteração</span>
+      <div class="right"><div class="pct">87,50%</div><div class="delta flat">→ 0 p.p.</div></div>
+    </div>
+    <div class="bar "><i style="width:87.5%"></i></div>
+    <div class="proj-b">
+      <p class="legend">Base 27/11/2026: 87,50% → agora 87,50%</p>
+      <p><span class="label">Situação atual:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Estável em 87,50%. Planograma 12/2026 e coerência de datas futuras no radar.</p>
+      <p><span class="label">O que impacta avanço / atraso:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Falta fechar residual para 100%.</p>
+      <p><span class="label">Sugestão de encaminhamento:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Validar planograma e datas com o responsável; listar o que falta para concluir.</p>
+    </div>
+  </div><div class="proj" id="all-marketing-8" data-status="Concluído" data-name="planejamento 30-60-90" data-risk="0" data-pid="p3090">
+      <div class="proj-h" onclick="document.getElementById('all-marketing-8').classList.toggle('open')">
+        <div class="name">Planejamento 30-60-90</div>
+        <span class="badge b-ok">Concluído</span>
+        <div class="right"><div class="pct">100,00%</div><div class="delta flat">→ 0 p.p.</div></div>
+      </div>
+      <div class="bar ok"><i style="width:100%"></i></div>
+      <div class="proj-b"><p><span class="label">Situação atual:</span> Concluído.</p>
+        <p class="legend">Base 27/11/2026: 100,00%</p>
+      </div>
+    </div><div class="proj" id="all-marketing-9" data-status="Concluído" data-name="book de enxoval de loja padrão" data-risk="0" data-pid="book">
+      <div class="proj-h" onclick="document.getElementById('all-marketing-9').classList.toggle('open')">
+        <div class="name">Book de Enxoval de Loja Padrão</div>
+        <span class="badge b-ok">Concluído</span>
+        <div class="right"><div class="pct">100,00%</div><div class="delta up">↑ +100,00 p.p.</div></div>
+      </div>
+      <div class="bar ok"><i style="width:100%"></i></div>
+      <div class="proj-b"><p><span class="label">Situação atual:</span> Concluído.</p>
+        <p class="legend">Base 27/11/2026: 0,00%</p>
+      </div>
+    </div><div class="proj" id="all-marketing-10" data-status="Concluído" data-name="entrega a domicílio" data-risk="0" data-pid="entrega">
+      <div class="proj-h" onclick="document.getElementById('all-marketing-10').classList.toggle('open')">
+        <div class="name">Entrega a Domicílio</div>
+        <span class="badge b-ok">Concluído</span>
+        <div class="right"><div class="pct">100,00%</div><div class="delta flat">→ 0 p.p.</div></div>
+      </div>
+      <div class="bar ok"><i style="width:100%"></i></div>
+      <div class="proj-b"><p><span class="label">Situação atual:</span> Concluído.</p>
+        <p class="legend">Base 27/11/2026: 100,00%</p>
+      </div>
+    </div><h2 class="sec" data-sec="td">T&amp;D</h2><div class="proj" id="all-td-0" data-status="Sem alteração" data-name="trilha 01 | liderança – treinamentos 2026" data-risk="1" data-pid="trilha">
+    <div class="proj-h" onclick="document.getElementById('all-td-0').classList.toggle('open')">
+      <div class="name">Trilha 01 | Liderança – Treinamentos 2026</div>
+      <span class="badge b-sem">Sem alteração</span>
+      <div class="right"><div class="pct">1,67%</div><div class="delta flat">→ 0 p.p.</div></div>
+    </div>
+    <div class="bar "><i style="width:1.67%"></i></div>
+    <div class="proj-b">
+      <p class="legend">Base 27/11/2026: 1,67% → agora 1,67%</p>
+      <p><span class="label">Situação atual:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Estável em 1,67%. PDLs/PDR com pouco movimento visível no BIP.</p>
+      <p><span class="label">O que impacta avanço / atraso:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Sem agenda de PDL o desenvolvimento de liderança não avança.</p>
+      <p><span class="label">Sugestão de encaminhamento:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">T&amp;D: cobrar próximo passo dos PDLs com agenda e lista de líderes em andamento até 15/12.</p>
+    </div>
+  </div><h2 class="sec" data-sec="ti">TI</h2><div class="proj" id="all-ti-0" data-status="Sem alteração" data-name="wms 4.0" data-risk="0" data-pid="wms">
+    <div class="proj-h" onclick="document.getElementById('all-ti-0').classList.toggle('open')">
+      <div class="name">WMS 4.0</div>
+      <span class="badge b-sem">Sem alteração</span>
+      <div class="right"><div class="pct">75,00%</div><div class="delta flat">→ 0 p.p.</div></div>
+    </div>
+    <div class="bar "><i style="width:75%"></i></div>
+    <div class="proj-b">
+      <p class="legend">Base 27/11/2026: 75,00% → agora 75,00%</p>
+      <p><span class="label">Situação atual:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Estável em 75%, atrasado. Etapas 100%: Homologações, Contrato, Visita de aderência, Preparação da base, Treinamento funcionais, Ajustes/Customizações/Simulados (Raphael / Pedro). Em aberto e atrasadas: Preparação para o Go Live 0% (checklist 0/11) e Planejamento | Preparações Finais | Go Live 0% (0/3) Raphael, Pedro, Matheus. Previsão original 30/09 há muito estourada.</p>
+      <p><span class="label">O que impacta avanço / atraso:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">75% mascara o problema: as frentes de Go Live estão 100% zeradas (0/11 e 0/3).
+Responsáveis Go Live: Raphael, Pedro e Matheus.
+Sem datas realistas o projeto continua 'quase pronto' sem entrar em produção.</p>
+      <p><span class="label">Sugestão de encaminhamento:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Raphael: em até 3 dias, detalhar o checklist 0/11 da Preparação Go Live com % por item e data. Pedro/Matheus: validar dependências. Gabriel/TI: se o go-live não for neste mês, reprogramar formalmente no BIP e comunicar o novo marco.</p>
+    </div>
+  </div></div><div class="empty empty-msg hidden">Nenhum projeto encontrado com esse filtro.</div></div>
+  <div class="panel" id="tab-comercial"><div id="cards-comercial"><div class="proj" id="comercial-0" data-status="Avançou" data-name="sala farmacêutica – 3ª etapa / farmácia popular (19 lojas)" data-risk="1" data-pid="fp3">
+    <div class="proj-h" onclick="document.getElementById('comercial-0').classList.toggle('open')">
+      <div class="name">Sala Farmacêutica – 3ª Etapa / Farmácia Popular (19 lojas)</div>
+      <span class="badge b-ok">Avançou</span>
+      <div class="right"><div class="pct">32,00%</div><div class="delta up">↑ +4,35 p.p.</div></div>
+    </div>
+    <div class="bar ok"><i style="width:32%"></i></div>
+    <div class="proj-b">
+      <p class="legend">Base 27/11/2026: 27,65% → agora 32,00%</p>
+      <p><span class="label">Situação atual:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Subiu de 27,65% (27/11) para 32,00%. Dono: Ivan. Responsável: Victor Luiz. Previsão: 31/12/2026. Custo total ~R$ 77 mil. 19 tarefas atrasadas, quase todas de material da sala. Lojas ainda em 0% no checklist (0/12 ou 0/14): 38, 35, 23, 19, 50, 58, 47, 49 e outras. Lojas com avanço parcial: 78 (76,9%), 84 (83,3%), 56 e 39 (75%), 77 (72,7%), 62 (63,6%).</p>
+      <p><span class="label">O que impacta avanço / atraso:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">19 atrasadas concentradas em material da sala zerado o fluxo existe (lojas parciais avançaram), mas o lote em 0% não foi priorizado.
+Sem responsável nominal por loja no painel.
+Prazo 31/12 exige ritmo semanal de liberação de material.</p>
+      <p><span class="label">Sugestão de encaminhamento:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Victor Luiz: publicar hoje a fila das lojas em 0% (38, 35, 23, 19, 50, 58, 47, 49…) com data de entrega de material por unidade. Ivan/GF: confirmar capacidade de abastecimento do lote crítico até 15/12. Checkpoint sexta com % de lojas que saíram de 0%.</p>
+    </div>
+  </div><div class="proj" id="comercial-1" data-status="Avançou" data-name="sala farmacêutica – 2ª etapa (28 lojas) e sala de vacinação – loja 187" data-risk="0" data-pid="s2">
+    <div class="proj-h" onclick="document.getElementById('comercial-1').classList.toggle('open')">
+      <div class="name">Sala Farmacêutica – 2ª Etapa (28 lojas) e Sala de Vacinação – Loja 187</div>
+      <span class="badge b-ok">Avançou</span>
+      <div class="right"><div class="pct">80,30%</div><div class="delta up">↑ +4,89 p.p.</div></div>
+    </div>
+    <div class="bar ok"><i style="width:80.3%"></i></div>
+    <div class="proj-b">
+      <p class="legend">Base 27/11/2026: 75,41% → agora 80,30%</p>
+      <p><span class="label">Situação atual:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Subiu de 75,41% (27/11) para 80,30%. Atrasadas caíram de 24 para 20. Dono: Ivan. Responsáveis: Ivan / Victor Luiz. Previsão: 31/12. Custo total ~R$ 106 mil. 100%: lojas 123, 88, 187, 74 (10/10), 64, 161, 20 (11/11), 76. Críticas em atraso: Loja 57 em 0% (0/2); Lojas 82 e 115 em 50% (2/4); Loja 31 em 62,5% (5/8); Lojas 61 e 21 em 71,4% (5/7); Loja 51 em 66,7% (4/6).</p>
+      <p><span class="label">O que impacta avanço / atraso:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Avanço veio do fechamento de checklists (74, 64, 161, 20, 76 em 100%) e da queda 24→20 atrasadas.
+Loja 57 continua zerada pior unidade da 2ª etapa.
+Ainda 20 atrasadas: o % sobe, mas o volume de atraso segue alto para o prazo 31/12.</p>
+      <p><span class="label">Sugestão de encaminhamento:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Ivan/Victor: (1) destravar Loja 57 (material 0/2) com dono e data nesta semana; (2) completar 82 e 115 (faltam 2 itens cada). Cobrar GF/Admin lista de material pendente por loja até sexta.</p>
+    </div>
+  </div><div class="proj" id="comercial-2" data-status="Avançou" data-name="sala farmacêutica – 1ª etapa (13 lojas)" data-risk="0" data-pid="s1">
+    <div class="proj-h" onclick="document.getElementById('comercial-2').classList.toggle('open')">
+      <div class="name">Sala Farmacêutica – 1ª Etapa (13 lojas)</div>
+      <span class="badge b-ok">Avançou</span>
+      <div class="right"><div class="pct">85,79%</div><div class="delta up">↑ +2,38 p.p.</div></div>
+    </div>
+    <div class="bar ok"><i style="width:85.79%"></i></div>
+    <div class="proj-b">
+      <p class="legend">Base 27/11/2026: 83,41% → agora 85,79%</p>
+      <p><span class="label">Situação atual:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Subiu de 83,41% (27/11) para 85,79%. Atrasadas estáveis em 2. Responsável: Ivan Victor Luiz. Previsão: 31/12. 100%: 168, 155 (concluída em 04/12), 172, 160, 164, 185, 159. Em aberto: Loja 42 (75%, 6/8), Loja 102 (83,3%, 5/6), Loja 103 (50%, 1/2), Loja 34 (66,7%, 2/3), Loja 111 (80%, 8/10), Loja 48 (81,8%, 9/11, atrasada). Tarefa 'Abertura das salas' em 50% (3/6, atrasada). Curso de injetáveis 100%.</p>
+      <p><span class="label">O que impacta avanço / atraso:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Loja 155 foi marcada concluída em 04/12 avanço recente confirmado.
+Loja 103 (1/2) e Loja 42 (6/8) são as travas mais baratas de fechar.
+Tarefa 'Abertura das salas' em 3/6 indica que parte das salas ainda não está operando de fato.</p>
+      <p><span class="label">Sugestão de encaminhamento:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Ivan: fechar Loja 103 (1 item) e Loja 42 (2 itens) até 10/12. Em seguida 34, 111 e 48. Atualizar a tarefa 'Abertura das salas' (3/6) com quais unidades já faturam. Meta: 1ª etapa ≥95% até 20/12.</p>
+    </div>
+  </div><div class="proj" id="comercial-3" data-status="Sem alteração" data-name="projeto 360 gc – 1ª etapa (215 produtos / mercado r$ 455 mil)" data-risk="1" data-pid="gc360">
+    <div class="proj-h" onclick="document.getElementById('comercial-3').classList.toggle('open')">
+      <div class="name">Projeto 360 GC – 1ª Etapa (215 produtos / mercado R$ 455 mil)</div>
+      <span class="badge b-sem">Sem alteração</span>
+      <div class="right"><div class="pct">33,33%</div><div class="delta flat">→ 0 p.p.</div></div>
+    </div>
+    <div class="bar "><i style="width:33.33%"></i></div>
+    <div class="proj-b">
+      <p class="legend">Base 27/11/2026: 33,33% → agora 33,33%</p>
+      <p><span class="label">Situação atual:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Estável em 33,33%, atrasado, 2 tarefas atrasadas. Responsáveis do projeto: Ivan Victor Luiz. Execução das tarefas: Matheus. (1) IQVIA 100% (5/5, concluída 23/11); (2) Revisar mix e sortimento por loja 0%, atrasada, prazo 30/11, Matheus; (3) Identificar e bloquear itens sem venda/baixo giro 0%, atrasada, prazo 30/11, Matheus. Previsão do projeto 30/11 já vencida.</p>
+      <p><span class="label">O que impacta avanço / atraso:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Só a IQVIA sustenta os 33%. Mix e bloqueio de baixo giro que geram resultado de margem estão zerados e atrasados.
+Responsável das frentes abertas: Matheus.
+Prazo vencido exige reprogramação formal no BIP.</p>
+      <p><span class="label">Sugestão de encaminhamento:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Cobrar Matheus até 10/12: lista de revisão de mix por loja/cluster e lista de itens para bloqueio. Ivan: reprogramar prazo no BIP (sugestão 20/12) e fazer checkpoint na sexta.</p>
+    </div>
+  </div><div class="proj" id="comercial-4" data-status="Sem alteração" data-name="dermoconsultora – 3ª loja do shopping de maceió" data-risk="0" data-pid="dermo_c">
+    <div class="proj-h" onclick="document.getElementById('comercial-4').classList.toggle('open')">
+      <div class="name">Dermoconsultora – 3ª Loja do Shopping de Maceió</div>
+      <span class="badge b-sem">Sem alteração</span>
+      <div class="right"><div class="pct">55,57%</div><div class="delta flat">→ 0 p.p.</div></div>
+    </div>
+    <div class="bar "><i style="width:55.57%"></i></div>
+    <div class="proj-b">
+      <p class="legend">Base 27/11/2026: 55,57% → agora 55,57%</p>
+      <p><span class="label">Situação atual:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Estável em 55,57%, atrasado (prazo original 30/09). Responsáveis: Ivan Victor Luiz. Custo R$ 10,5 mil. Tarefas: Comissão diferenciada 100% (09/10); Treinamento específico de dermo e perfumes 0% (checklist 0/5, atrasada desde 30/09, sem responsável nominal); Contrato 3 pessoas e treinar lojas 52-124-179 em 66,7% (2/3, atrasada).</p>
+      <p><span class="label">O que impacta avanço / atraso:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Treinamento 0/5 é o bloqueio principal sem isso o piloto não opera.
+Contrato/treinamento nas lojas 52, 124 e 179 falta 1 item (2/3).
+Mais de 2 meses após o prazo original sem movimento nas frentes críticas.</p>
+      <p><span class="label">Sugestão de encaminhamento:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Ivan: nomear responsável do treinamento (0/5) e data até 12/12. Fechar o 3º item do contrato das lojas 52-124-179 na mesma rodada. Se depender de RH/Admin, escalar por escrito hoje.</p>
+    </div>
+  </div><div class="proj" id="comercial-5" data-status="Sem alteração" data-name="aumento de vendas de dermo (+15% até dezembro)" data-risk="0" data-pid="dermo15">
+    <div class="proj-h" onclick="document.getElementById('comercial-5').classList.toggle('open')">
+      <div class="name">Aumento de Vendas de Dermo (+15% até dezembro)</div>
+      <span class="badge b-sem">Sem alteração</span>
+      <div class="right"><div class="pct">62,50%</div><div class="delta flat">→ 0 p.p.</div></div>
+    </div>
+    <div class="bar "><i style="width:62.5%"></i></div>
+    <div class="proj-b">
+      <p class="legend">Base 27/11/2026: 62,50% → agora 62,50%</p>
+      <p><span class="label">Situação atual:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Estável em 62,50%. Responsáveis: Ivan Victor Luiz. Tarefas: Acompanhamento de vendas 50% (checklist 2/4, meta +R$ 62 mil/mês, Compras); Analisar Market share por laboratórios 0%, atrasada desde 31/10, sem responsável nominal; Definir marcas prioritárias 100% (Matheus, 23/11); Mapear dermatologistas e clínicas 100% (Matheus, 23/11). Previsão: 31/12/2026.</p>
+      <p><span class="label">O que impacta avanço / atraso:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Marcas e mapa de clínicas já fechados em 23/11 sustentam o salto anterior para 62,5%.
+Market share 0% atrasada desde 31/10 é a trava atual sem dono no painel.
+Acompanhamento de vendas em 2/4: falta metade do checklist para cravar o +R$ 62 mil/mês.</p>
+      <p><span class="label">Sugestão de encaminhamento:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Ivan: nomear dono da tarefa Market share e concluir até 10/12. Matheus/Compras: completar os 2 itens restantes do checklist de Acompanhamento de vendas. Meta semanal de faturamento dermo até o fim de dezembro.</p>
+    </div>
+  </div><div class="proj" id="comercial-6" data-status="Sem alteração" data-name="aumento de vendas de glp1 - meta mensal (r$ 3,985 mi → r$ 4,585 mi)" data-risk="0" data-pid="glp1">
+    <div class="proj-h" onclick="document.getElementById('comercial-6').classList.toggle('open')">
+      <div class="name">Aumento de Vendas de GLP1 - Meta mensal (R$ 3,985 mi → R$ 4,585 mi)</div>
+      <span class="badge b-sem">Sem alteração</span>
+      <div class="right"><div class="pct">77,77%</div><div class="delta flat">→ 0 p.p.</div></div>
+    </div>
+    <div class="bar "><i style="width:77.77%"></i></div>
+    <div class="proj-b">
+      <p class="legend">Base 27/11/2026: 77,77% → agora 77,77%</p>
+      <p><span class="label">Situação atual:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Estável em 77,77%. Dono: Ivan. Responsável: Victor Luiz. Previsão: 31/12/2026. Tarefas: (1) Acompanhar vendas mensais para entregar a meta 33,3% (checklist 1/3), meta de aumentar R$ 200 mil/mês; (2) Separar produtos por supervisor e estado e enviar para busca de médicos 100% (concluída em 28/09); (3) Analisar vendas de mercado e produtos para cadastrar 100% (concluída em 21/09). Metas por supervisor na descrição do projeto: Anderson R$ 314 mil · Leonardo R$ 157 mil · Paulo R$ 86 mil · Clebinho R$ 47 mil.</p>
+      <p><span class="label">O que impacta avanço / atraso:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">O percentual reflete a tarefa de acompanhamento mensal ainda em 1/3 só parte do ciclo foi marcada.
+Separação por supervisor/estado e análise de mercado já estão concluídas; a execução comercial está na mão dos supervisores.
+Sem atualizar o checklist mensal de vendas, o projeto não sobe de 77,77%.</p>
+      <p><span class="label">Sugestão de encaminhamento:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Victor Luiz: (1) lançar no checklist o realizado do mês vigente vs meta de +R$ 200 mil; (2) cobrar Anderson, Leonardo, Paulo e Clebinho o status das metas nominais (314 / 157 / 86 / 47) até 10/12; (3) registrar no BIP o gap por supervisor.</p>
+    </div>
+  </div><div class="proj" id="comercial-7" data-status="Sem alteração" data-name="oncológicos e medicamentos especiais" data-risk="0" data-pid="onco">
+    <div class="proj-h" onclick="document.getElementById('comercial-7').classList.toggle('open')">
+      <div class="name">Oncológicos e Medicamentos Especiais</div>
+      <span class="badge b-sem">Sem alteração</span>
+      <div class="right"><div class="pct">77,77%</div><div class="delta flat">→ 0 p.p.</div></div>
+    </div>
+    <div class="bar "><i style="width:77.77%"></i></div>
+    <div class="proj-b">
+      <p class="legend">Base 27/11/2026: 77,77% → agora 77,77%</p>
+      <p><span class="label">Situação atual:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Estável em 77,77%. Responsáveis: Ivan Victor Luiz. Tarefas: META VENDA ONCOLÓGICOS 33,3% (checklist 1/3 só Outubro marcado; Novembro e Dezembro abertos; departamento Compras); Definir medicamentos 100% (3/3, Matheus, 23/10); Mapear laboratório/médicos/clínicas 100% (2/2, Matheus, 09/10). Anexos: medicos_oncologistas_clinicas.xlsx e ONCOLOGICOS (2).xlsx (Ivan, 18/09). Previsão: 30/01/2027.</p>
+      <p><span class="label">O que impacta avanço / atraso:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">77,77% reflete a meta mensal com só Outubro concluído no checklist.
+Base de medicamentos e médicos está pronta (anexos no projeto).
+Gargalo: atualizar e perseguir o checklist mensal de venda (Nov e Dez).</p>
+      <p><span class="label">Sugestão de encaminhamento:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Victor Luiz/Compras: lançar no checklist o realizado de novembro assim que fechar no DRE. Matheus/Ivan: usar a lista de médicos anexada para agenda de visitação de dezembro (meta checklist R$ 312 mil).</p>
+    </div>
+  </div></div><div class="empty empty-msg hidden">Nenhum projeto encontrado.</div></div>
+  <div class="panel" id="tab-dados"><div id="cards-dados"><div class="proj" id="dados-0" data-status="Sem alteração" data-name="painel de transparência do fornecedor" data-risk="0" data-pid="painel">
+    <div class="proj-h" onclick="document.getElementById('dados-0').classList.toggle('open')">
+      <div class="name">Painel de Transparência do Fornecedor</div>
+      <span class="badge b-sem">Sem alteração</span>
+      <div class="right"><div class="pct">75,00%</div><div class="delta flat">→ 0 p.p.</div></div>
+    </div>
+    <div class="bar "><i style="width:75%"></i></div>
+    <div class="proj-b">
+      <p class="legend">Base 27/11/2026: 75,00% → agora 75,00%</p>
+      <p><span class="label">Situação atual:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Permanece em 75%, status atrasado. Etapa restante apontada nas leituras anteriores: Painel de Gestão de Campanhas.</p>
+      <p><span class="label">O que impacta avanço / atraso:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Sem evolução desde 27/11. Projeto atrasado bloqueia visão de trade/verba/acordo comercial.</p>
+      <p><span class="label">Sugestão de encaminhamento:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Cobrar do responsável de Dados a conclusão do Painel de Gestão de Campanhas com data nesta semana.</p>
+    </div>
+  </div><div class="proj" id="dados-1" data-status="Concluído" data-name="educa permanente" data-risk="0" data-pid="educa">
+      <div class="proj-h" onclick="document.getElementById('dados-1').classList.toggle('open')">
+        <div class="name">Educa Permanente</div>
+        <span class="badge b-ok">Concluído</span>
+        <div class="right"><div class="pct">100,00%</div><div class="delta flat">→ 0 p.p.</div></div>
+      </div>
+      <div class="bar ok"><i style="width:100%"></i></div>
+      <div class="proj-b"><p><span class="label">Situação atual:</span> Concluído.</p>
+        <p class="legend">Base 27/11/2026: 100,00%</p>
+      </div>
+    </div><div class="proj" id="dados-2" data-status="Concluído" data-name="diferença de preço" data-risk="0" data-pid="diff">
+      <div class="proj-h" onclick="document.getElementById('dados-2').classList.toggle('open')">
+        <div class="name">Diferença de Preço</div>
+        <span class="badge b-ok">Concluído</span>
+        <div class="right"><div class="pct">100,00%</div><div class="delta flat">→ 0 p.p.</div></div>
+      </div>
+      <div class="bar ok"><i style="width:100%"></i></div>
+      <div class="proj-b"><p><span class="label">Situação atual:</span> Concluído.</p>
+        <p class="legend">Base 27/11/2026: 100,00%</p>
+      </div>
+    </div><div class="proj" id="dados-3" data-status="Concluído" data-name="controle de devolução" data-risk="0" data-pid="devol">
+      <div class="proj-h" onclick="document.getElementById('dados-3').classList.toggle('open')">
+        <div class="name">Controle de Devolução</div>
+        <span class="badge b-ok">Concluído</span>
+        <div class="right"><div class="pct">100,00%</div><div class="delta flat">→ 0 p.p.</div></div>
+      </div>
+      <div class="bar ok"><i style="width:100%"></i></div>
+      <div class="proj-b"><p><span class="label">Situação atual:</span> Concluído.</p>
+        <p class="legend">Base 27/11/2026: 100,00%</p>
+      </div>
+    </div></div><div class="empty empty-msg hidden">Nenhum projeto encontrado.</div></div>
+  <div class="panel" id="tab-estoque"><div id="cards-estoque"><div class="proj" id="estoque-0" data-status="Atenção" data-name="implantação da dark store" data-risk="1" data-pid="dark">
+    <div class="proj-h" onclick="document.getElementById('estoque-0').classList.toggle('open')">
+      <div class="name">Implantação da Dark Store</div>
+      <span class="badge b-att">Atenção</span>
+      <div class="right"><div class="pct">6,25%</div><div class="delta flat">→ 0 p.p.</div></div>
+    </div>
+    <div class="bar att"><i style="width:6.25%"></i></div>
+    <div class="proj-b">
+      <p class="legend">Base 27/11/2026: 6,25% → agora 6,25%</p>
+      <p><span class="label">Situação atual:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Permanece em 6,25%, com 5 tarefas atrasadas (volume de atraso aumentou). Tarefas Matheus: Benchmarking necessidades/custos (parcial com anexo Promofarma); Definir local/estrutura 0% atrasada (prazo 30/11); Definir mix digital 0% atrasada; Dimensionar estoque/equipe 0%; Fluxo separação/expedição 0% atrasada; Integrar canais 0% atrasada; Monitorar ruptura/NS 0% atrasada. Previsão inicial já estourada em várias frentes.</p>
+      <p><span class="label">O que impacta avanço / atraso:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">5 atrasadas quase toda a cadeia operacional da Dark Store está zerada.
+Único avanço histórico foi o benchmarking (anexo). Local, mix, estoque, fluxo e integração não começaram de fato.
+Responsável único Matheus concentra todo o risco.</p>
+      <p><span class="label">Sugestão de encaminhamento:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Matheus + Estoque: em 48h, (1) decisão de local/estrutura ou escalate se depende de diretoria; (2) datas realistas no BIP para mix e fluxo. Ivan/Diretoria: validar se o projeto segue neste semestre ou entra em reescopo.</p>
+    </div>
+  </div><div class="proj" id="estoque-1" data-status="Sem alteração" data-name="aumentar a produtividade (600 → 900 unds/colaborador)" data-risk="1" data-pid="prod">
+    <div class="proj-h" onclick="document.getElementById('estoque-1').classList.toggle('open')">
+      <div class="name">Aumentar a Produtividade (600 → 900 unds/colaborador)</div>
+      <span class="badge b-sem">Sem alteração</span>
+      <div class="right"><div class="pct">47,22%</div><div class="delta flat">→ 0 p.p.</div></div>
+    </div>
+    <div class="bar "><i style="width:47.22%"></i></div>
+    <div class="proj-b">
+      <p class="legend">Base 27/11/2026: 47,22% → agora 47,22%</p>
+      <p><span class="label">Situação atual:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Estável em 47,22%, com 1 tarefa atrasada no painel. Meta 600→900 unds/colaborador. Sem evidência de novos ciclos de medição fechados no período.</p>
+      <p><span class="label">O que impacta avanço / atraso:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">1 atrasada mantém o projeto no radar.
+Sem rotina semanal de indicador, o % não anda.</p>
+      <p><span class="label">Sugestão de encaminhamento:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Operações/Estoque: publicar indicador unds/colab da semana e tratar a tarefa atrasada com responsável e data até 12/12.</p>
+    </div>
+  </div><div class="proj" id="estoque-2" data-status="Concluído" data-name="aumentar o nível de serviço do cd (87% → 91%)" data-risk="0" data-pid="nscd">
+      <div class="proj-h" onclick="document.getElementById('estoque-2').classList.toggle('open')">
+        <div class="name">Aumentar o Nível de Serviço do CD (87% → 91%)</div>
+        <span class="badge b-ok">Concluído</span>
+        <div class="right"><div class="pct">100,00%</div><div class="delta flat">→ 0 p.p.</div></div>
+      </div>
+      <div class="bar ok"><i style="width:100%"></i></div>
+      <div class="proj-b"><p><span class="label">Situação atual:</span> Concluído.</p>
+        <p class="legend">Base 27/11/2026: 100,00%</p>
+      </div>
+    </div><div class="proj" id="estoque-3" data-status="Concluído" data-name="projeto nível de serviço" data-risk="0" data-pid="ns">
+      <div class="proj-h" onclick="document.getElementById('estoque-3').classList.toggle('open')">
+        <div class="name">Projeto Nível de Serviço</div>
+        <span class="badge b-ok">Concluído</span>
+        <div class="right"><div class="pct">100,00%</div><div class="delta flat">→ 0 p.p.</div></div>
+      </div>
+      <div class="bar ok"><i style="width:100%"></i></div>
+      <div class="proj-b"><p><span class="label">Situação atual:</span> Concluído.</p>
+        <p class="legend">Base 27/11/2026: 100,00%</p>
+      </div>
+    </div><div class="proj" id="estoque-4" data-status="Concluído" data-name="3 milhões em parados 180 dias" data-risk="0" data-pid="parados">
+      <div class="proj-h" onclick="document.getElementById('estoque-4').classList.toggle('open')">
+        <div class="name">3 Milhões em Parados 180 dias</div>
+        <span class="badge b-ok">Concluído</span>
+        <div class="right"><div class="pct">100,00%</div><div class="delta flat">→ 0 p.p.</div></div>
+      </div>
+      <div class="bar ok"><i style="width:100%"></i></div>
+      <div class="proj-b"><p><span class="label">Situação atual:</span> Concluído.</p>
+        <p class="legend">Base 27/11/2026: 100,00%</p>
+      </div>
+    </div></div><div class="empty empty-msg hidden">Nenhum projeto encontrado.</div></div>
+  <div class="panel" id="tab-marketing"><div id="cards-marketing"><div class="proj" id="marketing-0" data-status="Atenção" data-name="crm" data-risk="1" data-pid="crm">
+    <div class="proj-h" onclick="document.getElementById('marketing-0').classList.toggle('open')">
+      <div class="name">CRM</div>
+      <span class="badge b-att">Atenção</span>
+      <div class="right"><div class="pct">0,00%</div><div class="delta flat">→ 0 p.p.</div></div>
+    </div>
+    <div class="bar att"><i style="width:0%"></i></div>
+    <div class="proj-b">
+      <p class="legend">Base 27/11/2026: 0,00% → agora 0,00%</p>
+      <p><span class="label">Situação atual:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Permanece em 0%, prazo 30/11 vencido, 2 tarefas atrasadas. (1) Assinatura do contrato ROCK 0%, pré-requisito de kickoff e integração, sem responsável nominal além de Italo no projeto; (2) Criação do material de treinamento dos colaboradores 0%, responsável Lucas (script de atendimento + vídeo para Educa Permanente).</p>
+      <p><span class="label">O que impacta avanço / atraso:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Sem assinatura ROCK o restante do CRM fica bloqueado (kickoff e integração técnica não começam).
+Material de treinamento também em 0% pode adiantar em paralelo se o contrato estiver em negociação.
+Prazo estourado: precisa de reprogramação formal no BIP e posicionamento à diretoria.</p>
+      <p><span class="label">Sugestão de encaminhamento:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Italo: até 07/12, posicionamento escrito sobre status do contrato ROCK (assinado / em assinatura / travado e por quê). Se travado, reprogramar prazo no BIP e comunicar. Lucas: se o contrato estiver iminente, preparar rascunho do material de treinamento para não perder tempo após a assinatura.</p>
+    </div>
+  </div><div class="proj" id="marketing-1" data-status="Sem alteração" data-name="pedido para retirada com pagamento em loja" data-risk="1" data-pid="pedido">
+    <div class="proj-h" onclick="document.getElementById('marketing-1').classList.toggle('open')">
+      <div class="name">Pedido para Retirada com Pagamento em Loja</div>
+      <span class="badge b-sem">Sem alteração</span>
+      <div class="right"><div class="pct">0,00%</div><div class="delta flat">→ 0 p.p.</div></div>
+    </div>
+    <div class="bar "><i style="width:0%"></i></div>
+    <div class="proj-b">
+      <p class="legend">Base 27/11/2026: 0,00% → agora 0,00%</p>
+      <p><span class="label">Situação atual:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">0% desde as primeiras leituras. Sem tarefas em execução visível.</p>
+      <p><span class="label">O que impacta avanço / atraso:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Projeto no radar sem início formal.</p>
+      <p><span class="label">Sugestão de encaminhamento:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Marketing: confirmar se o projeto segue no plano 2026. Se sim, criar 1ª tarefa e data de kickoff; se não, suspender no BIP.</p>
+    </div>
+  </div><div class="proj" id="marketing-2" data-status="Sem alteração" data-name="captação de receitas" data-risk="1" data-pid="capt">
+    <div class="proj-h" onclick="document.getElementById('marketing-2').classList.toggle('open')">
+      <div class="name">Captação de Receitas</div>
+      <span class="badge b-sem">Sem alteração</span>
+      <div class="right"><div class="pct">0,00%</div><div class="delta flat">→ 0 p.p.</div></div>
+    </div>
+    <div class="bar "><i style="width:0%"></i></div>
+    <div class="proj-b">
+      <p class="legend">Base 27/11/2026: 0,00% → agora 0,00%</p>
+      <p><span class="label">Situação atual:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">0%. Checklist sem ciclos marcados.</p>
+      <p><span class="label">O que impacta avanço / atraso:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Sem rotina semanal o projeto não sai do zero.</p>
+      <p><span class="label">Sugestão de encaminhamento:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Responsável: iniciar checklist semanal de captação com meta e dono até 10/12.</p>
+    </div>
+  </div><div class="proj" id="marketing-3" data-status="Sem alteração" data-name="chat commerce e chat bot ia" data-risk="1" data-pid="chat">
+    <div class="proj-h" onclick="document.getElementById('marketing-3').classList.toggle('open')">
+      <div class="name">Chat Commerce e Chat BOT IA</div>
+      <span class="badge b-sem">Sem alteração</span>
+      <div class="right"><div class="pct">33,33%</div><div class="delta flat">→ 0 p.p.</div></div>
+    </div>
+    <div class="bar "><i style="width:33.33%"></i></div>
+    <div class="proj-b">
+      <p class="legend">Base 27/11/2026: 33,33% → agora 33,33%</p>
+      <p><span class="label">Situação atual:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Estável em 33,33%. Análise FastZap vs internalização ainda não refletida em avanço percentual.</p>
+      <p><span class="label">O que impacta avanço / atraso:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Sem fechamento da decisão FastZap vs internalização o projeto fica estático.</p>
+      <p><span class="label">Sugestão de encaminhamento:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Marketing/TI: agenda de decisão sobre FastZap vs internalização com ata e próximo passo no BIP até 12/12.</p>
+    </div>
+  </div><div class="proj" id="marketing-4" data-status="Sem alteração" data-name="migração inteliger (carteira digital) – site e aplicativo" data-risk="1" data-pid="inteliger">
+    <div class="proj-h" onclick="document.getElementById('marketing-4').classList.toggle('open')">
+      <div class="name">Migração Inteliger (Carteira Digital) – Site e Aplicativo</div>
+      <span class="badge b-sem">Sem alteração</span>
+      <div class="right"><div class="pct">40,48%</div><div class="delta flat">→ 0 p.p.</div></div>
+    </div>
+    <div class="bar "><i style="width:40.48%"></i></div>
+    <div class="proj-b">
+      <p class="legend">Base 27/11/2026: 40,48% → agora 40,48%</p>
+      <p><span class="label">Situação atual:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Estável em 40,48%. Pendências de homologação e integração ainda no caminho.</p>
+      <p><span class="label">O que impacta avanço / atraso:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Sem lista clara de pendências técnicas o % tende a ficar parado.</p>
+      <p><span class="label">Sugestão de encaminhamento:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">TI: publicar lista de pendências de homologação com dono e data; meta de avanço mensurável até 20/12.</p>
+    </div>
+  </div><div class="proj" id="marketing-5" data-status="Sem alteração" data-name="material de comunicação geral – todas as lojas" data-risk="0" data-pid="matcom">
+    <div class="proj-h" onclick="document.getElementById('marketing-5').classList.toggle('open')">
+      <div class="name">Material de Comunicação Geral – Todas as Lojas</div>
+      <span class="badge b-sem">Sem alteração</span>
+      <div class="right"><div class="pct">60,00%</div><div class="delta flat">→ 0 p.p.</div></div>
+    </div>
+    <div class="bar "><i style="width:60%"></i></div>
+    <div class="proj-b">
+      <p class="legend">Base 27/11/2026: 60,00% → agora 60,00%</p>
+      <p><span class="label">Situação atual:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Estável em 60%, com 2 tarefas atrasadas. Concluídas: Revisão comunicação externa (4/4), Revisão interna (11/11, 23/11), Definir material padrão (2/2, Italo). Em aberto e atrasadas: Levantamento das necessidades das lojas (0%, Lucas/Italo, prazo 30/11) e Criação do cronograma de aplicação de lojas (0%, Lucas/Italo, prazo 30/11).</p>
+      <p><span class="label">O que impacta avanço / atraso:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">As 3 frentes de preparação estão 100%. O projeto só não avança porque levantamento e cronograma não saíram do zero.
+2 atrasadas no painel prazo 30/11 vencido.
+Responsáveis: Lucas e Italo.</p>
+      <p><span class="label">Sugestão de encaminhamento:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Lucas/Italo: entregar nesta semana o levantamento de necessidades (amostra mínima de lojas se não der 100%) e a 1ª versão do cronograma de aplicação. Sem isso o material padrão não vira execução em loja.</p>
+    </div>
+  </div><div class="proj" id="marketing-6" data-status="Sem alteração" data-name="comunicação 360 – baixe o app" data-risk="0" data-pid="com360">
+    <div class="proj-h" onclick="document.getElementById('marketing-6').classList.toggle('open')">
+      <div class="name">Comunicação 360 – Baixe o App</div>
+      <span class="badge b-sem">Sem alteração</span>
+      <div class="right"><div class="pct">87,50%</div><div class="delta flat">→ 0 p.p.</div></div>
+    </div>
+    <div class="bar "><i style="width:87.5%"></i></div>
+    <div class="proj-b">
+      <p class="legend">Base 27/11/2026: 87,50% → agora 87,50%</p>
+      <p><span class="label">Situação atual:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Estável em 87,50%, atrasado. 7 de 8 tarefas em 100%. Única aberta: Distribuição do material de merchandising 0% (checklist 0/5), atrasada desde 25/10, responsáveis cd Ednaldo / Lucas. Previsão original do projeto era 15/10.</p>
+      <p><span class="label">O que impacta avanço / atraso:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Único bloqueio para 100%: distribuição do merchandising (0/5).
+Roteiro TV, comunicação interna, TVs indoor, spots, mídias, desenvolvimento e produção já concluídos.
+Atraso de distribuição desde 25/10 quase 6 semanas.</p>
+      <p><span class="label">Sugestão de encaminhamento:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Lucas + cd Ednaldo: concluir os 5 itens do checklist de distribuição até 10/12. Italo: cobrar status diário até fechar é o único item que impede a conclusão do projeto.</p>
+    </div>
+  </div><div class="proj" id="marketing-7" data-status="Sem alteração" data-name="advantage" data-risk="0" data-pid="adv">
+    <div class="proj-h" onclick="document.getElementById('marketing-7').classList.toggle('open')">
+      <div class="name">Advantage</div>
+      <span class="badge b-sem">Sem alteração</span>
+      <div class="right"><div class="pct">87,50%</div><div class="delta flat">→ 0 p.p.</div></div>
+    </div>
+    <div class="bar "><i style="width:87.5%"></i></div>
+    <div class="proj-b">
+      <p class="legend">Base 27/11/2026: 87,50% → agora 87,50%</p>
+      <p><span class="label">Situação atual:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Estável em 87,50%. Planograma 12/2026 e coerência de datas futuras no radar.</p>
+      <p><span class="label">O que impacta avanço / atraso:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Falta fechar residual para 100%.</p>
+      <p><span class="label">Sugestão de encaminhamento:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Validar planograma e datas com o responsável; listar o que falta para concluir.</p>
+    </div>
+  </div><div class="proj" id="marketing-8" data-status="Concluído" data-name="planejamento 30-60-90" data-risk="0" data-pid="p3090">
+      <div class="proj-h" onclick="document.getElementById('marketing-8').classList.toggle('open')">
+        <div class="name">Planejamento 30-60-90</div>
+        <span class="badge b-ok">Concluído</span>
+        <div class="right"><div class="pct">100,00%</div><div class="delta flat">→ 0 p.p.</div></div>
+      </div>
+      <div class="bar ok"><i style="width:100%"></i></div>
+      <div class="proj-b"><p><span class="label">Situação atual:</span> Concluído.</p>
+        <p class="legend">Base 27/11/2026: 100,00%</p>
+      </div>
+    </div><div class="proj" id="marketing-9" data-status="Concluído" data-name="book de enxoval de loja padrão" data-risk="0" data-pid="book">
+      <div class="proj-h" onclick="document.getElementById('marketing-9').classList.toggle('open')">
+        <div class="name">Book de Enxoval de Loja Padrão</div>
+        <span class="badge b-ok">Concluído</span>
+        <div class="right"><div class="pct">100,00%</div><div class="delta up">↑ +100,00 p.p.</div></div>
+      </div>
+      <div class="bar ok"><i style="width:100%"></i></div>
+      <div class="proj-b"><p><span class="label">Situação atual:</span> Concluído.</p>
+        <p class="legend">Base 27/11/2026: 0,00%</p>
+      </div>
+    </div><div class="proj" id="marketing-10" data-status="Concluído" data-name="entrega a domicílio" data-risk="0" data-pid="entrega">
+      <div class="proj-h" onclick="document.getElementById('marketing-10').classList.toggle('open')">
+        <div class="name">Entrega a Domicílio</div>
+        <span class="badge b-ok">Concluído</span>
+        <div class="right"><div class="pct">100,00%</div><div class="delta flat">→ 0 p.p.</div></div>
+      </div>
+      <div class="bar ok"><i style="width:100%"></i></div>
+      <div class="proj-b"><p><span class="label">Situação atual:</span> Concluído.</p>
+        <p class="legend">Base 27/11/2026: 100,00%</p>
+      </div>
+    </div></div><div class="empty empty-msg hidden">Nenhum projeto encontrado.</div></div>
+  <div class="panel" id="tab-td"><div id="cards-td"><div class="proj" id="td-0" data-status="Sem alteração" data-name="trilha 01 | liderança – treinamentos 2026" data-risk="1" data-pid="trilha">
+    <div class="proj-h" onclick="document.getElementById('td-0').classList.toggle('open')">
+      <div class="name">Trilha 01 | Liderança – Treinamentos 2026</div>
+      <span class="badge b-sem">Sem alteração</span>
+      <div class="right"><div class="pct">1,67%</div><div class="delta flat">→ 0 p.p.</div></div>
+    </div>
+    <div class="bar "><i style="width:1.67%"></i></div>
+    <div class="proj-b">
+      <p class="legend">Base 27/11/2026: 1,67% → agora 1,67%</p>
+      <p><span class="label">Situação atual:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Estável em 1,67%. PDLs/PDR com pouco movimento visível no BIP.</p>
+      <p><span class="label">O que impacta avanço / atraso:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Sem agenda de PDL o desenvolvimento de liderança não avança.</p>
+      <p><span class="label">Sugestão de encaminhamento:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">T&amp;D: cobrar próximo passo dos PDLs com agenda e lista de líderes em andamento até 15/12.</p>
+    </div>
+  </div></div><div class="empty empty-msg hidden">Nenhum projeto encontrado.</div></div>
+  <div class="panel" id="tab-ti"><div id="cards-ti"><div class="proj" id="ti-0" data-status="Sem alteração" data-name="wms 4.0" data-risk="0" data-pid="wms">
+    <div class="proj-h" onclick="document.getElementById('ti-0').classList.toggle('open')">
+      <div class="name">WMS 4.0</div>
+      <span class="badge b-sem">Sem alteração</span>
+      <div class="right"><div class="pct">75,00%</div><div class="delta flat">→ 0 p.p.</div></div>
+    </div>
+    <div class="bar "><i style="width:75%"></i></div>
+    <div class="proj-b">
+      <p class="legend">Base 27/11/2026: 75,00% → agora 75,00%</p>
+      <p><span class="label">Situação atual:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Estável em 75%, atrasado. Etapas 100%: Homologações, Contrato, Visita de aderência, Preparação da base, Treinamento funcionais, Ajustes/Customizações/Simulados (Raphael / Pedro). Em aberto e atrasadas: Preparação para o Go Live 0% (checklist 0/11) e Planejamento | Preparações Finais | Go Live 0% (0/3) Raphael, Pedro, Matheus. Previsão original 30/09 há muito estourada.</p>
+      <p><span class="label">O que impacta avanço / atraso:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">75% mascara o problema: as frentes de Go Live estão 100% zeradas (0/11 e 0/3).
+Responsáveis Go Live: Raphael, Pedro e Matheus.
+Sem datas realistas o projeto continua 'quase pronto' sem entrar em produção.</p>
+      <p><span class="label">Sugestão de encaminhamento:</span></p>
+      <p class="ro-field" style="margin: 0.25rem 0px 0.5rem; white-space: pre-wrap;">Raphael: em até 3 dias, detalhar o checklist 0/11 da Preparação Go Live com % por item e data. Pedro/Matheus: validar dependências. Gabriel/TI: se o go-live não for neste mês, reprogramar formalmente no BIP e comunicar o novo marco.</p>
+    </div>
+  </div></div><div class="empty empty-msg hidden">Nenhum projeto encontrado.</div></div>
+</div>
+<footer class="no-print">BIP · Farmácia Permanente · Acompanhamento 04/12/2026</footer>
+<script>
+const DATA = {"comercial":[{"id":"glp1","name":"Aumento de Vendas de GLP1 - Meta mensal (R$ 3,985 mi → R$ 4,585 mi)","pct":77.77,"status":"Sem alteração","situacao":"Estável em 77,77%. Dono: Ivan. Responsável: Victor Luiz. Previsão: 31/12/2026. Tarefas: (1) Acompanhar vendas mensais para entregar a meta 33,3% (checklist 1/3), meta de aumentar R$ 200 mil/mês; (2) Separar produtos por supervisor e estado e enviar para busca de médicos 100% (concluída em 28/09); (3) Analisar vendas de mercado e produtos para cadastrar 100% (concluída em 21/09). Metas por supervisor na descrição do projeto: Anderson R$ 314 mil · Leonardo R$ 157 mil · Paulo R$ 86 mil · Clebinho R$ 47 mil.","impacto":["O percentual reflete a tarefa de acompanhamento mensal ainda em 1/3 só parte do ciclo foi marcada.","Separação por supervisor/estado e análise de mercado já estão concluídas; a execução comercial está na mão dos supervisores.","Sem atualizar o checklist mensal de vendas, o projeto não sobe de 77,77%."],"sugestao":"Victor Luiz: (1) lançar no checklist o realizado do mês vigente vs meta de +R$ 200 mil; (2) cobrar Anderson, Leonardo, Paulo e Clebinho o status das metas nominais (314 / 157 / 86 / 47) até 10/12; (3) registrar no BIP o gap por supervisor."},{"id":"fp3","name":"Sala Farmacêutica – 3ª Etapa / Farmácia Popular (19 lojas)","pct":32,"status":"Avançou","situacao":"Subiu de 27,65% (27/11) para 32,00%. Dono: Ivan. Responsável: Victor Luiz. Previsão: 31/12/2026. Custo total ~R$ 77 mil. 19 tarefas atrasadas, quase todas de material da sala. Lojas ainda em 0% no checklist (0/12 ou 0/14): 38, 35, 23, 19, 50, 58, 47, 49 e outras. Lojas com avanço parcial: 78 (76,9%), 84 (83,3%), 56 e 39 (75%), 77 (72,7%), 62 (63,6%).","impacto":["19 atrasadas concentradas em material da sala zerado o fluxo existe (lojas parciais avançaram), mas o lote em 0% não foi priorizado.","Sem responsável nominal por loja no painel.","Prazo 31/12 exige ritmo semanal de liberação de material."],"sugestao":"Victor Luiz: publicar hoje a fila das lojas em 0% (38, 35, 23, 19, 50, 58, 47, 49…) com data de entrega de material por unidade. Ivan/GF: confirmar capacidade de abastecimento do lote crítico até 15/12. Checkpoint sexta com % de lojas que saíram de 0%."},{"id":"s2","name":"Sala Farmacêutica – 2ª Etapa (28 lojas) e Sala de Vacinação – Loja 187","pct":80.3,"status":"Avançou","situacao":"Subiu de 75,41% (27/11) para 80,30%. Atrasadas caíram de 24 para 20. Dono: Ivan. Responsáveis: Ivan / Victor Luiz. Previsão: 31/12. Custo total ~R$ 106 mil. 100%: lojas 123, 88, 187, 74 (10/10), 64, 161, 20 (11/11), 76. Críticas em atraso: Loja 57 em 0% (0/2); Lojas 82 e 115 em 50% (2/4); Loja 31 em 62,5% (5/8); Lojas 61 e 21 em 71,4% (5/7); Loja 51 em 66,7% (4/6).","impacto":["Avanço veio do fechamento de checklists (74, 64, 161, 20, 76 em 100%) e da queda 24→20 atrasadas.","Loja 57 continua zerada pior unidade da 2ª etapa.","Ainda 20 atrasadas: o % sobe, mas o volume de atraso segue alto para o prazo 31/12."],"sugestao":"Ivan/Victor: (1) destravar Loja 57 (material 0/2) com dono e data nesta semana; (2) completar 82 e 115 (faltam 2 itens cada). Cobrar GF/Admin lista de material pendente por loja até sexta."},{"id":"dermo_c","name":"Dermoconsultora – 3ª Loja do Shopping de Maceió","pct":55.57,"status":"Sem alteração","situacao":"Estável em 55,57%, atrasado (prazo original 30/09). Responsáveis: Ivan Victor Luiz. Custo R$ 10,5 mil. Tarefas: Comissão diferenciada 100% (09/10); Treinamento específico de dermo e perfumes 0% (checklist 0/5, atrasada desde 30/09, sem responsável nominal); Contrato 3 pessoas e treinar lojas 52-124-179 em 66,7% (2/3, atrasada).","impacto":["Treinamento 0/5 é o bloqueio principal sem isso o piloto não opera.","Contrato/treinamento nas lojas 52, 124 e 179 falta 1 item (2/3).","Mais de 2 meses após o prazo original sem movimento nas frentes críticas."],"sugestao":"Ivan: nomear responsável do treinamento (0/5) e data até 12/12. Fechar o 3º item do contrato das lojas 52-124-179 na mesma rodada. Se depender de RH/Admin, escalar por escrito hoje."},{"id":"s1","name":"Sala Farmacêutica – 1ª Etapa (13 lojas)","pct":85.79,"status":"Avançou","situacao":"Subiu de 83,41% (27/11) para 85,79%. Atrasadas estáveis em 2. Responsável: Ivan Victor Luiz. Previsão: 31/12. 100%: 168, 155 (concluída em 04/12), 172, 160, 164, 185, 159. Em aberto: Loja 42 (75%, 6/8), Loja 102 (83,3%, 5/6), Loja 103 (50%, 1/2), Loja 34 (66,7%, 2/3), Loja 111 (80%, 8/10), Loja 48 (81,8%, 9/11, atrasada). Tarefa 'Abertura das salas' em 50% (3/6, atrasada). Curso de injetáveis 100%.","impacto":["Loja 155 foi marcada concluída em 04/12 avanço recente confirmado.","Loja 103 (1/2) e Loja 42 (6/8) são as travas mais baratas de fechar.","Tarefa 'Abertura das salas' em 3/6 indica que parte das salas ainda não está operando de fato."],"sugestao":"Ivan: fechar Loja 103 (1 item) e Loja 42 (2 itens) até 10/12. Em seguida 34, 111 e 48. Atualizar a tarefa 'Abertura das salas' (3/6) com quais unidades já faturam. Meta: 1ª etapa ≥95% até 20/12."},{"id":"gc360","name":"Projeto 360 GC – 1ª Etapa (215 produtos / mercado R$ 455 mil)","pct":33.33,"status":"Sem alteração","situacao":"Estável em 33,33%, atrasado, 2 tarefas atrasadas. Responsáveis do projeto: Ivan Victor Luiz. Execução das tarefas: Matheus. (1) IQVIA 100% (5/5, concluída 23/11); (2) Revisar mix e sortimento por loja 0%, atrasada, prazo 30/11, Matheus; (3) Identificar e bloquear itens sem venda/baixo giro 0%, atrasada, prazo 30/11, Matheus. Previsão do projeto 30/11 já vencida.","impacto":["Só a IQVIA sustenta os 33%. Mix e bloqueio de baixo giro que geram resultado de margem estão zerados e atrasados.","Responsável das frentes abertas: Matheus.","Prazo vencido exige reprogramação formal no BIP."],"sugestao":"Cobrar Matheus até 10/12: lista de revisão de mix por loja/cluster e lista de itens para bloqueio. Ivan: reprogramar prazo no BIP (sugestão 20/12) e fazer checkpoint na sexta."},{"id":"dermo15","name":"Aumento de Vendas de Dermo (+15% até dezembro)","pct":62.5,"status":"Sem alteração","situacao":"Estável em 62,50%. Responsáveis: Ivan Victor Luiz. Tarefas: Acompanhamento de vendas 50% (checklist 2/4, meta +R$ 62 mil/mês, Compras); Analisar Market share por laboratórios 0%, atrasada desde 31/10, sem responsável nominal; Definir marcas prioritárias 100% (Matheus, 23/11); Mapear dermatologistas e clínicas 100% (Matheus, 23/11). Previsão: 31/12/2026.","impacto":["Marcas e mapa de clínicas já fechados em 23/11 sustentam o salto anterior para 62,5%.","Market share 0% atrasada desde 31/10 é a trava atual sem dono no painel.","Acompanhamento de vendas em 2/4: falta metade do checklist para cravar o +R$ 62 mil/mês."],"sugestao":"Ivan: nomear dono da tarefa Market share e concluir até 10/12. Matheus/Compras: completar os 2 itens restantes do checklist de Acompanhamento de vendas. Meta semanal de faturamento dermo até o fim de dezembro."},{"id":"onco","name":"Oncológicos e Medicamentos Especiais","pct":77.77,"status":"Sem alteração","situacao":"Estável em 77,77%. Responsáveis: Ivan Victor Luiz. Tarefas: META VENDA ONCOLÓGICOS 33,3% (checklist 1/3 só Outubro marcado; Novembro e Dezembro abertos; departamento Compras); Definir medicamentos 100% (3/3, Matheus, 23/10); Mapear laboratório/médicos/clínicas 100% (2/2, Matheus, 09/10). Anexos: medicos_oncologistas_clinicas.xlsx e ONCOLOGICOS (2).xlsx (Ivan, 18/09). Previsão: 30/01/2027.","impacto":["77,77% reflete a meta mensal com só Outubro concluído no checklist.","Base de medicamentos e médicos está pronta (anexos no projeto).","Gargalo: atualizar e perseguir o checklist mensal de venda (Nov e Dez)."],"sugestao":"Victor Luiz/Compras: lançar no checklist o realizado de novembro assim que fechar no DRE. Matheus/Ivan: usar a lista de médicos anexada para agenda de visitação de dezembro (meta checklist R$ 312 mil)."}],"dados":[{"id":"educa","name":"Educa Permanente","pct":100,"status":"Concluído","situacao":"Concluído.","impacto":[],"sugestao":""},{"id":"painel","name":"Painel de Transparência do Fornecedor","pct":75,"status":"Sem alteração","situacao":"Permanece em 75%, status atrasado. Etapa restante apontada nas leituras anteriores: Painel de Gestão de Campanhas.","impacto":["Sem evolução desde 27/11. Projeto atrasado bloqueia visão de trade/verba/acordo comercial."],"sugestao":"Cobrar do responsável de Dados a conclusão do Painel de Gestão de Campanhas com data nesta semana."},{"id":"diff","name":"Diferença de Preço","pct":100,"status":"Concluído","situacao":"Concluído.","impacto":[],"sugestao":""},{"id":"devol","name":"Controle de Devolução","pct":100,"status":"Concluído","situacao":"Concluído.","impacto":[],"sugestao":""}],"estoque":[{"id":"dark","name":"Implantação da Dark Store","pct":6.25,"status":"Atenção","situacao":"Permanece em 6,25%, com 5 tarefas atrasadas (volume de atraso aumentou). Tarefas Matheus: Benchmarking necessidades/custos (parcial com anexo Promofarma); Definir local/estrutura 0% atrasada (prazo 30/11); Definir mix digital 0% atrasada; Dimensionar estoque/equipe 0%; Fluxo separação/expedição 0% atrasada; Integrar canais 0% atrasada; Monitorar ruptura/NS 0% atrasada. Previsão inicial já estourada em várias frentes.","impacto":["5 atrasadas quase toda a cadeia operacional da Dark Store está zerada.","Único avanço histórico foi o benchmarking (anexo). Local, mix, estoque, fluxo e integração não começaram de fato.","Responsável único Matheus concentra todo o risco."],"sugestao":"Matheus + Estoque: em 48h, (1) decisão de local/estrutura ou escalate se depende de diretoria; (2) datas realistas no BIP para mix e fluxo. Ivan/Diretoria: validar se o projeto segue neste semestre ou entra em reescopo."},{"id":"nscd","name":"Aumentar o Nível de Serviço do CD (87% → 91%)","pct":100,"status":"Concluído","situacao":"Concluído.","impacto":[],"sugestao":""},{"id":"prod","name":"Aumentar a Produtividade (600 → 900 unds/colaborador)","pct":47.22,"status":"Sem alteração","situacao":"Estável em 47,22%, com 1 tarefa atrasada no painel. Meta 600→900 unds/colaborador. Sem evidência de novos ciclos de medição fechados no período.","impacto":["1 atrasada mantém o projeto no radar.","Sem rotina semanal de indicador, o % não anda."],"sugestao":"Operações/Estoque: publicar indicador unds/colab da semana e tratar a tarefa atrasada com responsável e data até 12/12."},{"id":"ns","name":"Projeto Nível de Serviço","pct":100,"status":"Concluído","situacao":"Concluído.","impacto":[],"sugestao":""},{"id":"parados","name":"3 Milhões em Parados 180 dias","pct":100,"status":"Concluído","situacao":"Concluído.","impacto":[],"sugestao":""}],"marketing":[{"id":"matcom","name":"Material de Comunicação Geral – Todas as Lojas","pct":60,"status":"Sem alteração","situacao":"Estável em 60%, com 2 tarefas atrasadas. Concluídas: Revisão comunicação externa (4/4), Revisão interna (11/11, 23/11), Definir material padrão (2/2, Italo). Em aberto e atrasadas: Levantamento das necessidades das lojas (0%, Lucas/Italo, prazo 30/11) e Criação do cronograma de aplicação de lojas (0%, Lucas/Italo, prazo 30/11).","impacto":["As 3 frentes de preparação estão 100%. O projeto só não avança porque levantamento e cronograma não saíram do zero.","2 atrasadas no painel prazo 30/11 vencido.","Responsáveis: Lucas e Italo."],"sugestao":"Lucas/Italo: entregar nesta semana o levantamento de necessidades (amostra mínima de lojas se não der 100%) e a 1ª versão do cronograma de aplicação. Sem isso o material padrão não vira execução em loja."},{"id":"p3090","name":"Planejamento 30-60-90","pct":100,"status":"Concluído","situacao":"Concluído.","impacto":[],"sugestao":""},{"id":"book","name":"Book de Enxoval de Loja Padrão","pct":100,"status":"Concluído","situacao":"Concluído em 30/11/2026. Saiu de 0% (27/11) para 100%. Tarefa Definir temáticas das campanhas foi fechada (checklist concluído em atraso, responsável Italo).","impacto":[],"sugestao":""},{"id":"pedido","name":"Pedido para Retirada com Pagamento em Loja","pct":0,"status":"Sem alteração","situacao":"0% desde as primeiras leituras. Sem tarefas em execução visível.","impacto":["Projeto no radar sem início formal."],"sugestao":"Marketing: confirmar se o projeto segue no plano 2026. Se sim, criar 1ª tarefa e data de kickoff; se não, suspender no BIP."},{"id":"inteliger","name":"Migração Inteliger (Carteira Digital) – Site e Aplicativo","pct":40.48,"status":"Sem alteração","situacao":"Estável em 40,48%. Pendências de homologação e integração ainda no caminho.","impacto":["Sem lista clara de pendências técnicas o % tende a ficar parado."],"sugestao":"TI: publicar lista de pendências de homologação com dono e data; meta de avanço mensurável até 20/12."},{"id":"com360","name":"Comunicação 360 – Baixe o App","pct":87.5,"status":"Sem alteração","situacao":"Estável em 87,50%, atrasado. 7 de 8 tarefas em 100%. Única aberta: Distribuição do material de merchandising 0% (checklist 0/5), atrasada desde 25/10, responsáveis cd Ednaldo / Lucas. Previsão original do projeto era 15/10.","impacto":["Único bloqueio para 100%: distribuição do merchandising (0/5).","Roteiro TV, comunicação interna, TVs indoor, spots, mídias, desenvolvimento e produção já concluídos.","Atraso de distribuição desde 25/10 quase 6 semanas."],"sugestao":"Lucas + cd Ednaldo: concluir os 5 itens do checklist de distribuição até 10/12. Italo: cobrar status diário até fechar é o único item que impede a conclusão do projeto."},{"id":"entrega","name":"Entrega a Domicílio","pct":100,"status":"Concluído","situacao":"Concluído.","impacto":[],"sugestao":""},{"id":"adv","name":"Advantage","pct":87.5,"status":"Sem alteração","situacao":"Estável em 87,50%. Planograma 12/2026 e coerência de datas futuras no radar.","impacto":["Falta fechar residual para 100%."],"sugestao":"Validar planograma e datas com o responsável; listar o que falta para concluir."},{"id":"capt","name":"Captação de Receitas","pct":0,"status":"Sem alteração","situacao":"0%. Checklist sem ciclos marcados.","impacto":["Sem rotina semanal o projeto não sai do zero."],"sugestao":"Responsável: iniciar checklist semanal de captação com meta e dono até 10/12."},{"id":"chat","name":"Chat Commerce e Chat BOT IA","pct":33.33,"status":"Sem alteração","situacao":"Estável em 33,33%. Análise FastZap vs internalização ainda não refletida em avanço percentual.","impacto":["Sem fechamento da decisão FastZap vs internalização o projeto fica estático."],"sugestao":"Marketing/TI: agenda de decisão sobre FastZap vs internalização com ata e próximo passo no BIP até 12/12."},{"id":"crm","name":"CRM","pct":0,"status":"Atenção","situacao":"Permanece em 0%, prazo 30/11 vencido, 2 tarefas atrasadas. (1) Assinatura do contrato ROCK 0%, pré-requisito de kickoff e integração, sem responsável nominal além de Italo no projeto; (2) Criação do material de treinamento dos colaboradores 0%, responsável Lucas (script de atendimento + vídeo para Educa Permanente).","impacto":["Sem assinatura ROCK o restante do CRM fica bloqueado (kickoff e integração técnica não começam).","Material de treinamento também em 0% pode adiantar em paralelo se o contrato estiver em negociação.","Prazo estourado: precisa de reprogramação formal no BIP e posicionamento à diretoria."],"sugestao":"Italo: até 07/12, posicionamento escrito sobre status do contrato ROCK (assinado / em assinatura / travado e por quê). Se travado, reprogramar prazo no BIP e comunicar. Lucas: se o contrato estiver iminente, preparar rascunho do material de treinamento para não perder tempo após a assinatura."}],"td":[{"id":"trilha","name":"Trilha 01 | Liderança – Treinamentos 2026","pct":1.67,"status":"Sem alteração","situacao":"Estável em 1,67%. PDLs/PDR com pouco movimento visível no BIP.","impacto":["Sem agenda de PDL o desenvolvimento de liderança não avança."],"sugestao":"T&D: cobrar próximo passo dos PDLs com agenda e lista de líderes em andamento até 15/12."}],"ti":[{"id":"wms","name":"WMS 4.0","pct":75,"status":"Sem alteração","situacao":"Estável em 75%, atrasado. Etapas 100%: Homologações, Contrato, Visita de aderência, Preparação da base, Treinamento funcionais, Ajustes/Customizações/Simulados (Raphael / Pedro). Em aberto e atrasadas: Preparação para o Go Live 0% (checklist 0/11) e Planejamento | Preparações Finais | Go Live 0% (0/3) Raphael, Pedro, Matheus. Previsão original 30/09 há muito estourada.","impacto":["75% mascara o problema: as frentes de Go Live estão 100% zeradas (0/11 e 0/3).","Responsáveis Go Live: Raphael, Pedro e Matheus.","Sem datas realistas o projeto continua 'quase pronto' sem entrar em produção."],"sugestao":"Raphael: em até 3 dias, detalhar o checklist 0/11 da Preparação Go Live com % por item e data. Pedro/Matheus: validar dependências. Gabriel/TI: se o go-live não for neste mês, reprogramar formalmente no BIP e comunicar o novo marco."}]};
+const HISTORY = {"2026-10-16": {"glp1": 80, "fp3": 0.41, "s2": 55, "dermo_c": 33.33, "s1": 80, "gc360": 6.67, "dermo15": 0, "onco": 100, "educa": 90, "painel": 75, "diff": 100, "devol": 100, "dark": 6.25, "nscd": 90, "prod": 40, "ns": 100, "parados": 100, "matcom": 0, "p3090": 50, "book": 0, "pedido": 0, "inteliger": 10, "com360": 70, "entrega": 100, "adv": 80, "capt": 0, "chat": 20, "crm": 0, "trilha": 1, "wms": 70}, "2026-10-23": {"glp1": 83.33, "fp3": 0.41, "s2": 58, "dermo_c": 33.33, "s1": 82, "gc360": 6.67, "dermo15": 0, "onco": 100, "educa": 100, "painel": 75, "diff": 100, "devol": 100, "dark": 6.25, "nscd": 95, "prod": 45, "ns": 100, "parados": 100, "matcom": 0, "p3090": 50, "book": 0, "pedido": 0, "inteliger": 15, "com360": 80, "entrega": 100, "adv": 85, "capt": 0, "chat": 25, "crm": 0, "trilha": 1.67, "wms": 75}, "2026-10-30": {"glp1": 83.33, "fp3": 0.41, "s2": 60, "dermo_c": 33.33, "s1": 83, "gc360": 6.67, "dermo15": 0, "onco": 100, "educa": 100, "painel": 75, "diff": 100, "devol": 100, "dark": 6.25, "nscd": 100, "prod": 47.22, "ns": 100, "parados": 100, "matcom": 0, "p3090": 60, "book": 0, "pedido": 0, "inteliger": 16, "com360": 84, "entrega": 100, "adv": 87.5, "capt": 0, "chat": 30, "crm": 0, "trilha": 1.67, "wms": 75}, "2026-11-06": {"glp1": 83.33, "fp3": 0.41, "s2": 64.06, "dermo_c": 33.33, "s1": 83.34, "gc360": 6.67, "dermo15": 0, "onco": 100, "educa": 100, "painel": 75, "diff": 100, "devol": 100, "dark": 6.25, "nscd": 100, "prod": 47.22, "ns": 100, "parados": 100, "matcom": 20, "p3090": 66.67, "book": 0, "pedido": 0, "inteliger": 16.65, "com360": 84.38, "entrega": 100, "adv": 87.5, "capt": 0, "chat": 33.33, "crm": 0, "trilha": 1.67, "wms": 75}, "2026-11-13": {"glp1": 83.33, "fp3": 12.74, "s2": 71.96, "dermo_c": 33.33, "s1": 83.41, "gc360": 6.67, "dermo15": 0, "onco": 100, "educa": 100, "painel": 75, "diff": 100, "devol": 100, "dark": 6.25, "nscd": 100, "prod": 47.22, "ns": 100, "parados": 100, "matcom": 20, "p3090": 100, "book": 27.77, "pedido": 0, "inteliger": 40.48, "com360": 87.5, "entrega": 100, "adv": 87.5, "capt": 0, "chat": 25, "crm": 0, "trilha": 1.67, "wms": 75}, "2026-11-23": {"glp1": 77.77, "fp3": 27.65, "s2": 75.41, "dermo_c": 55.57, "s1": 83.41, "gc360": 20.0, "dermo15": 10.0, "onco": 100, "educa": 100, "painel": 75, "diff": 100, "devol": 100, "dark": 6.25, "nscd": 100, "prod": 47.22, "ns": 100, "parados": 100, "matcom": 60, "p3090": 100, "book": 0, "pedido": 0, "inteliger": 40.48, "com360": 87.5, "entrega": 100, "adv": 87.5, "capt": 0, "chat": 33.33, "crm": 0, "trilha": 1.67, "wms": 75}, "2026-11-27": {"glp1": 77.77, "fp3": 27.65, "s2": 75.41, "dermo_c": 55.57, "s1": 83.41, "gc360": 33.33, "dermo15": 62.5, "onco": 77.77, "educa": 100, "painel": 75, "diff": 100, "devol": 100, "dark": 6.25, "nscd": 100, "prod": 47.22, "ns": 100, "parados": 100, "matcom": 60, "p3090": 100, "book": 0, "pedido": 0, "inteliger": 40.48, "com360": 87.5, "entrega": 100, "adv": 87.5, "capt": 0, "chat": 33.33, "crm": 0, "trilha": 1.67, "wms": 75}, "2026-12-04": {"glp1": 77.77, "fp3": 32.0, "s2": 80.3, "dermo_c": 55.57, "s1": 85.79, "gc360": 33.33, "dermo15": 62.5, "onco": 77.77, "educa": 100.0, "painel": 75.0, "diff": 100.0, "devol": 100.0, "dark": 6.25, "nscd": 100.0, "prod": 47.22, "ns": 100.0, "parados": 100.0, "matcom": 60.0, "p3090": 100.0, "book": 100.0, "pedido": 0.0, "inteliger": 40.48, "com360": 87.5, "entrega": 100.0, "adv": 87.5, "capt": 0.0, "chat": 33.33, "crm": 0.0, "trilha": 1.67, "wms": 75.0}};
+const SECTOR_OF = {"glp1": "comercial", "fp3": "comercial", "s2": "comercial", "dermo_c": "comercial", "s1": "comercial", "gc360": "comercial", "dermo15": "comercial", "onco": "comercial", "educa": "dados", "painel": "dados", "diff": "dados", "devol": "dados", "dark": "estoque", "nscd": "estoque", "prod": "estoque", "ns": "estoque", "parados": "estoque", "matcom": "marketing", "p3090": "marketing", "book": "marketing", "pedido": "marketing", "inteliger": "marketing", "com360": "marketing", "entrega": "marketing", "adv": "marketing", "capt": "marketing", "chat": "marketing", "crm": "marketing", "trilha": "td", "wms": "ti"};
+const DATES = ["2026-10-16", "2026-10-23", "2026-10-30", "2026-11-06", "2026-11-13", "2026-11-23", "2026-11-27", "2026-12-04"];
+const TITLES = {comercial:"Comercial",dados:"Dados",estoque:"Estoque",marketing:"Marketing",td:"T&D",ti:"TI"};
+const STATUS_ORDER = {"Atenção":0,"Avançou":1,"Sem alteração":2,"Concluído":3};
+let riskMode = false;
+let editMode = false;
+let chartProd = null, chartMove = null;
+
+function fmtDate(iso){
+  const [y,m,d]=iso.split("-");
+  return d+"/"+m+"/"+y;
+}
+function populateDates(){
+  const sel = document.getElementById("fromDate");
+  sel.innerHTML = "";
+  DATES.filter(d=>d!=="2026-12-04").forEach(d=>{
+    const opt=document.createElement("option");
+    opt.value=d; opt.textContent=fmtDate(d);
+    if(d==="2026-11-27") opt.selected=true;
+    sel.appendChild(opt);
+  });
+}
+function getFrom(){ return document.getElementById("fromDate").value; }
+function getPrevPct(id){
+  const snap = HISTORY[getFrom()]||{};
+  return snap[id];
+}
+function deltaOf(p){
+  const prev = getPrevPct(p.id);
+  if(prev===undefined || prev===null) return null;
+  return round2(p.pct - prev);
+}
+function round2(n){ return Math.round(n*100)/100; }
+function scoreOf(delta){
+  if(delta===null) return null;
+  if(delta > 10) return 2;
+  if(delta > 0.05) return 1;
+  if(delta < -0.05) return -1;
+  return 0;
+}
+function statusFromDelta(p, delta){
+  if(p.pct>=100) return "Concluído";
+  if(p.status==="Atenção") return "Atenção";
+  if(delta===null) return p.status;
+  if(delta > 0.05) return "Avançou";
+  if(delta < -0.05) return "Atenção"; // regressão destacada
+  return "Sem alteração";
+}
+function badgeClass(st){
+  if(st==="Avançou"||st==="Concluído") return "b-ok";
+  if(st==="Atenção") return "b-att";
+  return "b-sem";
+}
+function fmt(n){ return Number(n).toFixed(2).replace(".",",")+"%"; }
+function fmtDelta(d){
+  if(d===null) return {cls:"flat", txt:"— (novo/s/histórico)"};
+  if(d > 0.05) return {cls:"up", txt:"↑ +"+d.toFixed(2).replace(".",",")+" p.p."};
+  if(d < -0.05) return {cls:"down", txt:"↓ "+d.toFixed(2).replace(".",",")+" p.p."};
+  return {cls:"flat", txt:"→ 0 p.p."};
+}
+function isRisk(p, delta){
+  const st = statusFromDelta(p, delta);
+  return st==="Atenção" || (p.pct < 50 && st!=="Concluído") || (delta!==null && delta < -0.05);
+}
+function sortList(list){
+  return list.slice().sort((a,b)=>{
+    const da=deltaOf(a), db=deltaOf(b);
+    const sa=statusFromDelta(a,da), sb=statusFromDelta(b,db);
+    const oa=STATUS_ORDER[sa]??9, ob=STATUS_ORDER[sb]??9;
+    if(oa!==ob) return oa-ob;
+    return a.pct-b.pct;
+  });
+}
+function fieldId(pid, field){ return "f_"+pid+"_"+field; }
+function getFieldText(pid, field, fallback){
+  const el = document.getElementById(fieldId(pid, field));
+  if(el) return el.value || el.textContent || fallback;
+  return fallback;
+}
+
+function escHtml(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function isReadonlyDoc(){ return document.body.classList.contains("readonly"); }
+function fieldHtml(pid, field, domId, text, rows){
+  if(isReadonlyDoc()){
+    return `<p class="ro-field" style="margin:.25rem 0 .5rem;white-space:pre-wrap">${escHtml(text)}</p>`;
+  }
+  return `<textarea class="edit-field" data-pid="${pid}" data-field="${field}" id="${domId}_${field}" rows="${rows}">${escHtml(text)}</textarea>`;
+}
+function findProject(pid){
+  for(const lista of Object.values(DATA)){
+    const p = lista.find(x=>x.id===pid);
+    if(p) return p;
+  }
+  return null;
+}
+function applyFieldToData(pid, field, val){
+  const p = findProject(pid);
+  if(!p) return;
+  if(field==="sit") p.situacao = val;
+  else if(field==="sug") p.sugestao = val;
+  else if(field==="imp") p.impacto = String(val).split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+}
+// Cada edição grava direto nos dados e sincroniza a cópia do mesmo projeto nas outras abas
+document.addEventListener("input", e=>{
+  const ta = e.target;
+  if(!ta.matches || !ta.matches("textarea.edit-field[data-pid][data-field]")) return;
+  const pid = ta.getAttribute("data-pid"), field = ta.getAttribute("data-field");
+  applyFieldToData(pid, field, ta.value);
+  document.querySelectorAll(`textarea.edit-field[data-pid="${pid}"][data-field="${field}"]`).forEach(o=>{
+    if(o!==ta) o.value = ta.value;
+  });
+});
+
+function cardHtml(p, domId){
+  const dlt = deltaOf(p);
+  const st = statusFromDelta(p, dlt);
+  const d = fmtDelta(dlt);
+  const barW = Math.max(0, Math.min(100, p.pct));
+  const prev = getPrevPct(p.id);
+  const prevTxt = prev!==undefined && prev!==null ? fmt(prev) : "s/ hist.";
+  const risk = isRisk(p,dlt) ? "1" : "0";
+
+  if(st==="Concluído" && p.pct>=100){
+    return `<div class="proj" id="${domId}" data-status="${st}" data-name="${p.name.toLowerCase()}" data-risk="${risk}" data-pid="${p.id}">
+      <div class="proj-h" onclick="document.getElementById('${domId}').classList.toggle('open')">
+        <div class="name">${p.name}</div>
+        <span class="badge b-ok">Concluído</span>
+        <div class="right"><div class="pct">${fmt(p.pct)}</div><div class="delta ${d.cls}">${d.txt}</div></div>
+      </div>
+      <div class="bar ok"><i style="width:${barW}%"></i></div>
+      <div class="proj-b"><p><span class="label">Situação atual:</span> Concluído.</p>
+        <p class="legend">Base ${fmtDate(getFrom())}: ${prevTxt}</p>
+      </div>
+    </div>`;
+  }
+
+  const nl = String.fromCharCode(10);
+  const fixNl = (s) => String(s||"").replace(/\\n/g, nl);
+  const sit = fixNl(p.situacao||"");
+  const imp = (p.impacto||[]).map(fixNl).join(nl);
+  const sug = fixNl(p.sugestao||"");
+
+  return `<div class="proj" id="${domId}" data-status="${st}" data-name="${p.name.toLowerCase()}" data-risk="${risk}" data-pid="${p.id}">
+    <div class="proj-h" onclick="document.getElementById('${domId}').classList.toggle('open')">
+      <div class="name">${p.name}</div>
+      <span class="badge ${badgeClass(st)}">${st}</span>
+      <div class="right"><div class="pct">${fmt(p.pct)}</div><div class="delta ${d.cls}">${d.txt}</div></div>
+    </div>
+    <div class="bar ${st==="Atenção"?"att":(st==="Avançou"?"ok":"")}"><i style="width:${barW}%"></i></div>
+    <div class="proj-b">
+      <p class="legend">Base ${fmtDate(getFrom())}: ${prevTxt} → agora ${fmt(p.pct)}</p>
+      <p><span class="label">Situação atual:</span></p>
+      ${fieldHtml(p.id, "sit", domId, sit, 2)}
+      <p><span class="label">O que impacta avanço / atraso:</span></p>
+      ${fieldHtml(p.id, "imp", domId, imp, 3)}
+      <p><span class="label">Sugestão de encaminhamento:</span></p>
+      ${fieldHtml(p.id, "sug", domId, sug, 2)}
+    </div>
+  </div>`;
+}
+
+function renderAll(){
+  let html="";
+  ["comercial","dados","estoque","marketing","td","ti"].forEach(k=>{
+    const list = sortList(DATA[k]||[]);
+    html += `<h2 class="sec" data-sec="${k}">${TITLES[k]}</h2>`;
+    list.forEach((p,i)=>{ html += cardHtml(p,"all-"+k+"-"+i); });
+  });
+  document.getElementById("allCards").innerHTML = html;
+}
+function renderCards(key, targetId){
+  const list = sortList(DATA[key]||[]);
+  document.getElementById(targetId).innerHTML = list.map((p,i)=>cardHtml(p,key+"-"+i)).join("");
+}
+function renderKpis(){
+  let total=0, nAtt=0, nAv=0, nSem=0, nConc=0;
+  Object.values(DATA).forEach(lista=>{
+    lista.forEach(p=>{
+      total++;
+      const d=deltaOf(p);
+      const st=statusFromDelta(p,d);
+      if(st==="Atenção") nAtt++;
+      else if(st==="Avançou") nAv++;
+      else if(st==="Concluído") nConc++;
+      else nSem++;
+    });
+  });
+  document.getElementById("kpiRow").innerHTML = `
+    <div class="kpi"><b>${total}</b><span>No radar</span></div>
+    <div class="kpi"><b style="color:var(--danger)">${nAtt}</b><span>Atenção</span></div>
+    <div class="kpi"><b style="color:var(--ok)">${nAv}</b><span>Avançaram</span></div>
+    <div class="kpi"><b style="color:var(--soft)">${nSem}</b><span>Sem alteração</span></div>
+    <div class="kpi"><b style="color:var(--ok)">${nConc}</b><span>Concluídos</span></div>`;
+
+  const from = fmtDate(getFrom());
+  document.getElementById("alertOk").innerHTML = `<strong>Avanços (desde ${from}):</strong> Book 0%→100% (Italo, temáticas fechadas) · Sala 2ª 75%→80% (Loja 74 100%) · Sala 1ª 83%→86% (atrasadas 8→2) · Farmácia Popular 28%→32%`;
+  document.getElementById("alertRisk").innerHTML = `<strong>Riscos / ação imediata:</strong> CRM — ROCK 0% (Italo, prazo vencido · posição até 07/12) · Dark Store — 5 atrasadas com Matheus · Comunicação 360 — só falta distribuição merchandising 0/5 (Lucas/Ednaldo) · WMS Go Live 0/11 (Raphael/Pedro/Matheus) · 360 GC mix e baixo giro 0% (Matheus) · 2ª Etapa 20 atrasadas (Loja 57 em 0%)`;
+}
+
+function computeSectorStats(sectorFilter){
+  const sectors = sectorFilter==="all"
+    ? ["comercial","dados","estoque","marketing","td","ti"]
+    : [sectorFilter];
+  const stats = {};
+  sectors.forEach(s=>{
+    stats[s] = {score:0, avancou:0, estatico:0, regrediu:0, novos:0, projetos:0};
+  });
+  const snap = HISTORY[getFrom()]||{};
+  Object.values(DATA).forEach(lista=>{
+    lista.forEach(p=>{
+      const sec = SECTOR_OF[p.id];
+      if(!stats[sec]) return;
+      stats[sec].projetos++;
+      const prev = snap[p.id];
+      if(prev===undefined || prev===null){
+        stats[sec].novos++;
+        return;
+      }
+      const d = round2(p.pct - prev);
+      const sc = scoreOf(d);
+      stats[sec].score += sc;
+      if(d > 0.05) stats[sec].avancou++;
+      else if(d < -0.05) stats[sec].regrediu++;
+      else stats[sec].estatico++;
+    });
+  });
+  return stats;
+}
+
+function renderCharts(){
+  const filter = document.getElementById("sectorChartFilter").value;
+  const stats = computeSectorStats(filter);
+  const labels = Object.keys(stats).map(k=>TITLES[k]||k);
+  const scores = Object.values(stats).map(s=>s.score);
+  const avancou = Object.values(stats).map(s=>s.avancou);
+  const estatico = Object.values(stats).map(s=>s.estatico);
+  const regrediu = Object.values(stats).map(s=>s.regrediu);
+  const novos = Object.values(stats).map(s=>s.novos);
+
+  if(chartProd) chartProd.destroy();
+  if(chartMove) chartMove.destroy();
+
+  chartProd = new Chart(document.getElementById("chartProd"), {
+    type: "bar",
+    data: {
+      labels,
+      datasets: [{
+        label: "Pontos de produtividade",
+        data: scores,
+        backgroundColor: scores.map(v=>v>0?"#1E7A3A":(v<0?"#B3261E":"#6E6C6C"))
+      }]
+    },
+    options: {
+      responsive:true,
+      plugins:{legend:{display:false}},
+      scales:{y:{beginAtZero:true, ticks:{stepSize:1}}}
+    }
+  });
+
+  chartMove = new Chart(document.getElementById("chartMove"), {
+    type: "bar",
+    data: {
+      labels,
+      datasets: [
+        {label:"Avançaram", data:avancou, backgroundColor:"#1E7A3A"},
+        {label:"Estáticos", data:estatico, backgroundColor:"#9E9E9E"},
+        {label:"Regrediram", data:regrediu, backgroundColor:"#B3261E"},
+        {label:"Novos (s/ hist.)", data:novos, backgroundColor:"#FCBF3D"}
+      ]
+    },
+    options: {
+      responsive:true,
+      scales:{x:{stacked:false}, y:{beginAtZero:true, ticks:{stepSize:1}}}
+    }
+  });
+
+  // detail table
+  let rows = Object.entries(stats).map(([k,s])=>
+    `<tr><td>${TITLES[k]||k}</td><td>${s.projetos}</td><td><b>${s.score}</b></td><td>${s.avancou}</td><td>${s.estatico}</td><td>${s.regrediu}</td><td>${s.novos}</td></tr>`
+  ).join("");
+  document.getElementById("scoreDetail").innerHTML = `
+    <h3>Detalhe da pontuação (desde ${fmtDate(getFrom())})</h3>
+    <table class="score-table">
+      <thead><tr><th>Setor</th><th>Projetos</th><th>Pontos</th><th>Avançaram</th><th>Estáticos</th><th>Regrediram</th><th>Novos</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+}
+
+function applyFilters(){
+  const q = (document.getElementById("searchBox").value||"").trim().toLowerCase();
+  const st = document.getElementById("statusFilter").value;
+  document.querySelectorAll(".proj").forEach(el=>{
+    const name = el.getAttribute("data-name")||"";
+    const status = el.getAttribute("data-status")||"";
+    const risk = el.getAttribute("data-risk")==="1";
+    let show = true;
+    if(q && !name.includes(q)) show = false;
+    if(st !== "all" && status !== st) show = false;
+    if(riskMode && !risk) show = false;
+    el.classList.toggle("hidden", !show);
+  });
+  document.querySelectorAll("#allCards h2.sec").forEach(h=>{
+    let n = h.nextElementSibling, any=false;
+    while(n && !n.classList.contains("sec")){
+      if(n.classList.contains("proj") && !n.classList.contains("hidden")) any=true;
+      n=n.nextElementSibling;
+    }
+    h.style.display = any ? "" : "none";
+  });
+  document.querySelectorAll(".panel").forEach(panel=>{
+    const empty = panel.querySelector(".empty-msg");
+    if(!empty) return;
+    const visible = panel.querySelectorAll(".proj:not(.hidden)");
+    empty.classList.toggle("hidden", visible.length > 0);
+  });
+}
+
+function onRangeChange(){
+  collectEdits();
+  renderKpis();
+  renderAll();
+  renderCards("comercial","cards-comercial");
+  renderCards("dados","cards-dados");
+  renderCards("estoque","cards-estoque");
+  renderCards("marketing","cards-marketing");
+  renderCards("td","cards-td");
+  renderCards("ti","cards-ti");
+  renderCharts();
+  applyFilters();
+}
+
+function toggleRiskMode(){
+  riskMode = !riskMode;
+  document.getElementById("btnRisk").classList.toggle("active", riskMode);
+  applyFilters();
+}
+function toggleEditMode(){
+  editMode = !editMode;
+  document.getElementById("btnEdit").classList.toggle("active", editMode);
+  document.querySelectorAll(".edit-field").forEach(el=>{
+    el.readOnly = !editMode;
+    if(!editMode) el.blur();
+  });
+  // default: fields always editable unless readonly body; button highlights mode
+}
+function showTab(name,btn){
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById("tab-"+name).classList.add("active");
+  applyFilters();
+}
+function toggleExportMenu(e){
+  e.stopPropagation();
+  document.getElementById("exportMenu").classList.toggle("open");
+}
+document.addEventListener("click",()=>{ const m=document.getElementById("exportMenu"); if(m) m.classList.remove("open"); });
+
+function collectEdits(){
+  // Os dados já são atualizados a cada digitação (evento input). Aqui só garante o valor atual de cada campo.
+  document.querySelectorAll("textarea.edit-field[data-pid][data-field]").forEach(ta => {
+    if (ta.dataset.dirty === "1") applyFieldToData(ta.getAttribute("data-pid"), ta.getAttribute("data-field"), ta.value);
+  });
+}
+
+function saveReadonlyHtml(){
+  collectEdits();
+
+  const clone = document.documentElement.cloneNode(true);
+  clone.querySelectorAll(".edit-only").forEach(el => el.remove());
+  clone.querySelectorAll("textarea.edit-field").forEach(ta => {
+    const p = document.createElement("p");
+    p.className = "ro-field";
+    p.textContent = ta.value;
+    p.style.margin = "0.25rem 0 0.5rem";
+    p.style.whiteSpace = "pre-wrap";
+    if (ta.parentNode) ta.parentNode.replaceChild(p, ta);
+  });
+  const body = clone.querySelector("body");
+  if (body) body.classList.add("readonly");
+
+  // Grava os dados editados dentro do script do novo arquivo (senão ele re-renderiza com o texto original ao abrir)
+  const novoData = "const DATA = " + JSON.stringify(DATA).replace(/</g, "\\u003c") + ";";
+  let trocou = false;
+  clone.querySelectorAll("script:not([src])").forEach(s => {
+    const src = s.textContent;
+    const i = src.indexOf("const DATA = ");
+    if (i < 0) return;
+    const j = src.indexOf("\nconst HISTORY", i);
+    if (j < 0) return;
+    s.textContent = src.slice(0, i) + novoData + src.slice(j);
+    trocou = true;
+  });
+  if (!trocou) { alert("Não consegui gravar os dados editados no arquivo. Nada foi salvo."); return; }
+
+  const out = "<!DOCTYPE html>\n" + clone.outerHTML;
+  const blob = new Blob([out], {type: "text/html;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "Acompanhamento_Projetos_04-12-2026_final.html";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  alert("HTML final baixado com as alteracoes que voce digitou.");
+}
+
+function buildExportBody(){
+  collectEdits();
+  const from = fmtDate(getFrom());
+  let body = '<div style="font-family:Calibri,Arial,sans-serif;color:#2B2320;font-size:11pt;line-height:1.5;">';
+  body += '<h1 style="color:#8D1638;font-size:18pt;margin:0 0 4px 0;">Acompanhamento dos Projetos Internos</h1>';
+  body += '<p style="color:#6E6C6C;font-size:10pt;margin:0 0 16px 0;">04/12/2026 · comparação com '+from+'</p>';
+  ["comercial","dados","estoque","marketing","td","ti"].forEach(k=>{
+    body += '<h2 style="color:#8D1638;font-size:13pt;border-bottom:1.5pt solid #8D1638;padding-bottom:3px;margin:16px 0 10px 0;">'+TITLES[k]+'</h2>';
+    sortList(DATA[k]||[]).forEach(p=>{
+      const dlt=deltaOf(p); const st=statusFromDelta(p,dlt); const d=fmtDelta(dlt);
+      body += '<p style="font-weight:700;font-size:11pt;margin:12px 0 4px 0;">'+p.name+' · '+st+' · '+fmt(p.pct)+' <span style="font-size:10pt;">('+d.txt+')</span></p>';
+      if(st==="Concluído" && p.pct>=100){ body += '<p style="margin:3px 0 10px 0;font-size:10.5pt;"><b>Situação atual:</b> Concluído.</p>'; return; }
+      body += '<p style="margin:3px 0 6px 0;font-size:10.5pt;"><b>Situação atual:</b> '+(p.situacao||"")+'</p>';
+      if(p.impacto && p.impacto.length){
+        body += '<p style="margin:3px 0 2px 0;font-size:10.5pt;"><b>O que impacta avanço / atraso:</b></p><ul style="margin:2px 0 8px 20px;padding:0;font-size:10.5pt;">';
+        p.impacto.forEach(i=>{ body += '<li style="margin-bottom:3px;">'+i+'</li>'; });
+        body += '</ul>';
+      }
+      if(p.sugestao) body += '<p style="margin:3px 0 10px 0;font-size:10.5pt;"><b>Sugestão:</b> '+p.sugestao+'</p>';
+    });
+  });
+  body += '</div>';
+  return body;
+}
+function exportWord(){
+  document.getElementById("exportMenu").classList.remove("open");
+  const full = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Acompanhamento 04-12-2026</title></head><body style="margin:24px;">'+buildExportBody()+'</body></html>';
+  const blob = new Blob(['\\ufeff'+full], {type:'application/msword'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Acompanhamento_Projetos_Internos_04-12-2026.doc';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+}
+function exportPdf(){
+  document.getElementById("exportMenu").classList.remove("open");
+  const w = window.open('', '_blank', 'width=900,height=700');
+  if(!w){ alert('Permita pop-ups para exportar o PDF.'); return; }
+  w.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Acompanhamento 04-12-2026</title><style>@page{size:A4;margin:18mm;}body{font-family:Calibri,Arial,sans-serif;}</style></head><body>'+buildExportBody()+'<script>window.onload=function(){setTimeout(function(){window.print();},300);}<\\/script></body></html>');
+  w.document.close();
+}
+
+populateDates();
+onRangeChange();
+// fields start editable
+document.querySelectorAll(".edit-field").forEach(el=>{ el.readOnly=false; });
+</script>
+
+
+</body></html>
